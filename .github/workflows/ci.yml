@@ -11,15 +11,15 @@ jobs:
 
     services:
       postgres:
-        image: postgres:16-alpine
+        image: postgres:17-alpine
         env:
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: postgres
+          POSTGRES_USER: deployme_test
+          POSTGRES_PASSWORD: deployme_test_local
           POSTGRES_DB: deployme_test
         ports:
           - 55432:5432
         options: >-
-          --health-cmd="pg_isready -U postgres -d deployme_test"
+          --health-cmd="pg_isready -U deployme_test -d deployme_test"
           --health-interval=5s
           --health-timeout=5s
           --health-retries=10
@@ -55,14 +55,13 @@ jobs:
           pnpm typecheck:test
           pnpm --filter deployme-app lint
 
+      - name: Prepare test environment
+        run: cp server/.env.test.example server/.env.test
+
       - name: Unit Tests
         run: pnpm test
 
       - name: Integration Tests
-        env:
-          NODE_ENV: test
-          DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:55432/deployme_test
-          REDIS_URL: redis://127.0.0.1:56379/0
         run: |
           pnpm --filter DeployMeServer test:db:migrate
           pnpm --filter DeployMeServer test:integration

@@ -1,65 +1,179 @@
 # 🚀 DeployMe · Full-Stack Monorepo
 
-**The modern static-site deployment platform with automated Git ingestion, containerized Docker builds, live deployment logs, and multi-tenant hosting.**
+**The modern static-site deployment platform with automated Git ingestion, zero-config file/folder uploads, containerized Docker builds, live deployment logs, and multi-tenant hosting.**
 
-DeployMe provides a complete Vercel/Netlify-style developer experience for deploying static websites and frontend applications. From repository import to global subdomain routing, DeployMe handles source inspection, offline dependency preparation, isolated container builds, artifact storage, live SSE log streaming, team collaboration, and platform administration.
+DeployMe provides a complete Vercel/Netlify-style developer experience for deploying static websites and frontend applications. From repository import or direct build upload to subdomain routing, DeployMe handles source inspection, offline dependency preparation, isolated container builds, artifact storage, live SSE log streaming, team collaboration, and platform administration.
+
+> **Documentation:** [API Reference (`docs/API.md`)](./docs/API.md) · [Backend Guide (`server/README.MD`)](./server/README.MD) · [Frontend Guide (`app/README.MD`)](./app/README.MD)
 
 ---
 
 ## 📦 Monorepo Structure
 
 ```text
-deployme-final/
-├── package.json           # Monorepo root scripts & dev dependencies
-├── pnpm-workspace.yaml    # Workspace configuration (packages: server, app)
-├── pnpm-lock.yaml         # Unified lockfile
-├── server/                # Express 5 backend, Prisma 7 ORM, build workers, outbox
+deployme/
+├── package.json                 # Monorepo root scripts & dev dependencies
+├── pnpm-workspace.yaml          # Workspace configuration (packages: server, app)
+├── pnpm-lock.yaml               # Unified lockfile
+├── .github/workflows/ci.yml     # GitHub Actions CI pipeline
+├── docs/
+│   └── API.md                   # Complete REST & SSE API reference
+├── server/                      # Express 5 API, Prisma 7 ORM, build & outbox workers
 │   ├── src/
-│   │   ├── routes/        # Auth, projects, deployments, admin, webhooks
-│   │   ├── services/      # OAuth, tokens, Docker build runner, outbox, audit
-│   │   ├── workers/       # BullMQ deployment worker & transactional outbox
-│   │   └── config/        # Zod environment schemas & validation
-│   ├── prisma/            # Prisma 7 schema & PostgreSQL migrations
-│   └── .env               # Backend runtime environment configuration
-├── docs/                  # API & architectural documentation (docs/API.md)
-├── .github/workflows/     # GitHub Actions CI verification workflow
-└── app/                   # Next.js 16 frontend (App Router, Tailwind CSS 4)
+│   │   ├── routes/              # Auth, projects, deployments, admin, webhooks
+│   │   ├── services/            # OAuth, tokens, Docker build runner, outbox, audit
+│   │   ├── workers/             # BullMQ deployment worker & transactional outbox
+│   │   ├── scripts/             # Super-admin bootstrap & diagnostic scripts
+│   │   └── config/              # Zod environment schema & dependency clients
+│   ├── prisma/                  # Prisma 7 schema & PostgreSQL migrations
+│   ├── docker/                  # Isolated customer build Dockerfile
+│   ├── deploy/                  # Production env, reverse-proxy & systemd templates
+│   ├── test/                    # Unit & integration test suites
+│   ├── compose.test.yml         # Isolated Docker Postgres 17 & Redis 7 for tests
+│   ├── .env.example             # Backend development env template
+│   └── .env.test.example        # Backend test env template
+└── app/                         # Next.js 16 frontend (App Router, React 19, Tailwind CSS 4)
     ├── src/
-    │   ├── app/           # App routes ((app), (auth), api/, integrations/)
-    │   ├── features/      # Domain modules (auth, projects, deployments, upload, admin, teams)
-    │   ├── components/    # Reusable UI components, icons, navigation
-    │   ├── lib/           # Domain helpers, server BFF fetchers, formatting
-    │   └── proxy.ts       # Hostname-aware multi-tenant routing (app vs admin)
-    └── .env.local         # Frontend runtime environment configuration
+    │   ├── app/                 # Routes ((app), (auth), api/, integrations/)
+    │   ├── features/            # Domain modules (auth, projects, deployments, upload, admin, teams)
+    │   ├── components/          # Reusable UI components, icons, navigation
+    │   ├── lib/                 # Domain helpers, server BFF fetchers, formatting
+    │   └── proxy.ts             # Host-aware routing (user app vs admin portal)
+    ├── test/                    # Frontend unit tests
+    └── .env.example             # Frontend local env template
 ```
 
 ---
 
-## ⚡ The Single Running Command
+## 🚀 Getting Started (Fresh Clone)
 
-Ensure PostgreSQL and Redis are running locally, then run the entire monorepo (Express API + Next.js Frontend concurrently) with a single command:
+### Prerequisites
+
+- **Node.js**: `>=22.15.0 <23`
+- **pnpm**: `12.6.0` (enable via `corepack enable` or install `pnpm@12.6.0`)
+- **PostgreSQL**: `16+` (17 recommended; default dev DB: `localhost:5432/deployme`)
+- **Redis**: `7+` (default: `localhost:6379`)
+- **Docker**: Required for isolated GitHub repository builds and for running the local test containers (`compose.test.yml`)
+
+### 1. Clone & Install Dependencies
+
+```bash
+git clone https://github.com/EzAkshat/deployme.git
+cd deployme
+pnpm install --frozen-lockfile
+```
+
+### 2. Configure Environment Files
+
+Environment files (`.env`, `.env.local`, `.env.test`) are ignored by Git. Create them from the committed templates:
+
+**macOS / Linux (Bash):**
+
+```bash
+cp server/.env.example server/.env
+cp app/.env.example app/.env.local
+```
+
+**Windows (PowerShell):**
+
+```powershell
+Copy-Item server\.env.example server\.env
+Copy-Item app\.env.example app\.env.local
+```
+
+Update `server/.env` with your local PostgreSQL, Redis, and integration values:
+
+| Variable | Purpose | Notes |
+|---|---|---|
+| `NODE_ENV` | Runtime mode | `development` locally |
+| `PORT` / `API_HOST` | API bind address | Defaults to `3000` and `127.0.0.1` |
+| `TRUST_LOCAL_PROXY` | Loopback proxy trust | `true` when proxied through Next.js locally |
+| `DATABASE_URL` | PostgreSQL connection string | e.g. `postgresql://postgres:postgres@localhost:5432/deployme` |
+| `REALTIME_DATABASE_URL` | Direct Postgres connection for `LISTEN` | Optional; avoid transaction poolers if set |
+| `REDIS_URL` | Redis connection string | e.g. `redis://localhost:6379` |
+| `OTP_SECRET` | Secret for OTP hashing | At least 32 characters |
+| `PROJECT_SECRET_ENCRYPTION_KEY` / `ENCRYPTION_KEY` | Project secret AES-256-GCM key | Exactly 64 hex chars (32 bytes) |
+| `GITHUB_TOKEN_ENCRYPTION_KEY` | GitHub token encryption key | Exactly 64 hex chars (32 bytes) |
+| `FRONTEND_ORIGIN` / `ADMIN_ORIGIN` | Allowed app & admin origins | `http://localhost:3001` and `http://admin.localhost:3001` |
+| `DEPLOY_DOMAIN` | Edge delivery domain | Default: `deployme.in` |
+| `RESEND_API_KEY` / `RESEND_FROM` | Email OTP & invitations (Resend) | Must be set together when enabling real email |
+| `AUTH_GITHUB_ID` / `AUTH_GITHUB_SECRET` | GitHub OAuth login | Optional; required for GitHub SSO |
+| `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET` | Google OAuth login | Optional; required for Google SSO |
+| `GITHUB_APP_*` | GitHub App repo import & webhooks | `ID`, `PRIVATE_KEY`, `WEBHOOK_SECRET`, `CLIENT_ID`, `CLIENT_SECRET`, `CALLBACK_URL` |
+| `R2_BUCKET_NAME`, `R2_ENDPOINT`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | Cloudflare R2 / S3 storage | Required for artifact upload and edge delivery |
+| `PNPM_BUILD_IMAGE` | Local Docker image ID (`sha256:...`) | Required only for pnpm Docker builds (see step 4) |
+
+> Need fresh 32-byte hex keys? Run:
+> ```bash
+> node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+> ```
+
+Review `app/.env.local` (defaults work out of the box with the local backend):
+
+```dotenv
+BACKEND_URL=http://localhost:3000
+APP_ORIGIN=http://localhost:3001
+ADMIN_ORIGIN=http://admin.localhost:3001
+```
+
+### 3. Generate Prisma Client & Run Migrations
+
+`server/src/generated/prisma` is generated locally and excluded from Git, so generate it before running typechecks, builds, or the server:
+
+```bash
+pnpm db:generate
+pnpm db:migrate
+```
+
+### 4. Prepare Docker Build Images (For GitHub Repository Builds)
+
+Skip this step if you only intend to use **Upload and Deploy** or run unit tests. For isolated GitHub repository builds via the deployment worker:
+
+```bash
+docker pull node@sha256:4b150b48b4116e2a22f2c39cc27025fbf4f153e2078fd3b14d159fdb5c7279da
+docker build -f server/docker/pnpm-build.Dockerfile -t deployme-pnpm-build:12.18.0 server
+docker image inspect deployme-pnpm-build:12.18.0 --format '{{.Id}}'
+```
+
+Set `PNPM_BUILD_IMAGE` in `server/.env` to the returned `sha256:...` image ID.
+
+### 5. Start the Application
+
+Run the API (`:3000`) and Frontend (`:3001`) concurrently:
 
 ```bash
 pnpm dev
 ```
 
-- **User Web Application**: [http://localhost:3001](http://localhost:3001)
-- **Platform Admin Dashboard**: [http://admin.localhost:3001](http://admin.localhost:3001)
-- **Backend API**: [http://localhost:3000](http://localhost:3000)
-
-### Run Full Stack with Background Workers
-
-Starts API, Web App, BullMQ Deployment Worker, and Outbox Dispatcher concurrently:
+Or run the **full stack including BullMQ background workers** (API + Web App + Deployment Worker + Outbox Dispatcher):
 
 ```bash
 pnpm dev:all
 ```
 
+Open in your browser:
+- **User Web Application**: [http://localhost:3001](http://localhost:3001)
+- **Platform Admin Dashboard**: [http://admin.localhost:3001](http://admin.localhost:3001)
+- **Backend API**: [http://localhost:3000](http://localhost:3000) (`GET /health`, `GET /ready`)
+
+> If `admin.localhost` does not resolve automatically on your OS, map `127.0.0.1 admin.localhost` in your system hosts file.
+
+### 6. (Optional) Bootstrap Initial Super Admin
+
+1. Sign in once through [http://localhost:3001](http://localhost:3001) and complete onboarding.
+2. Promote that account to `SUPER_ADMIN`:
+   ```bash
+   pnpm --filter DeployMeServer admin:bootstrap your-email@example.com "Initial local super admin setup"
+   ```
+3. Sign in at [http://admin.localhost:3001](http://admin.localhost:3001).
+
 ---
 
-## 🛠️ Monorepo Commands
+## 🛠️ Commands Reference
 
-Run these commands from the repository root (`deployme-final/`):
+### Root Monorepo Scripts
+
+Run from the repository root:
 
 | Command | Action |
 |---|---|
@@ -67,135 +181,111 @@ Run these commands from the repository root (`deployme-final/`):
 | `pnpm dev:all` | Starts API, Frontend App, Deployment Worker, and Outbox Dispatcher concurrently |
 | `pnpm dev:api` | Starts only the Express API development server |
 | `pnpm dev:app` | Starts only the Next.js frontend development server |
-| `pnpm worker:deployment` | Starts only the BullMQ deployment build worker |
-| `pnpm dev:worker` | Alias for `pnpm worker:deployment` |
+| `pnpm worker:deployment` | Starts only the BullMQ deployment build worker (`dev:worker` is an alias) |
 | `pnpm dev:outbox` | Starts only the Transactional Outbox dispatcher |
-| `pnpm build` | Compiles backend TypeScript (`tsc`) and Next.js frontend (`next build`) |
+| `pnpm build` | Compiles backend TypeScript (`tsc`) and builds Next.js (`next build`) |
 | `pnpm typecheck` | Runs TypeScript type checking across both backend and frontend |
 | `pnpm typecheck:test` | Runs TypeScript type checking for backend test suites |
-| `pnpm lint` | Runs ESLint across both backend and frontend |
-| `pnpm test` | Runs backend and frontend unit test suites |
-| `pnpm db:generate`| Generates the Prisma 7 client |
-| `pnpm db:migrate` | Runs database migrations with Prisma Migrate |
-| `pnpm db:studio`  | Opens Prisma Studio database browser at `localhost:5555` |
+| `pnpm lint` | Runs `tsc --noEmit` on backend and ESLint on frontend |
+| `pnpm test` | Runs backend unit tests and frontend unit tests |
+| `pnpm db:generate` | Generates the Prisma 7 client |
+| `pnpm db:migrate` | Runs Prisma development migrations (`prisma migrate dev`) |
+| `pnpm db:studio` | Opens Prisma Studio at `localhost:5555` |
 
-See [`docs/API.md`](./docs/API.md) for the complete REST and SSE endpoint reference.
+> **Windows Build Note:** Default `next build` uses Turbopack, which may hit a PostCSS child-process IPC panic on Windows. Use `pnpm --filter deployme-app exec next build --webpack` when building the frontend locally on Windows (this is also what CI runs).
 
-> **Windows Note:** Default `next build` uses Turbopack, which may hit a PostCSS child-process IPC panic on Windows. Use `pnpm --filter deployme-app exec next build --webpack` when building locally on Windows.
+### Backend Production & Utility Commands (`server/`)
+
+| Command | Action |
+|---|---|
+| `pnpm --filter DeployMeServer build` | Compiles backend TypeScript into `server/dist` |
+| `pnpm --filter DeployMeServer start` | Starts compiled API (`dist/server.js`) |
+| `pnpm --filter DeployMeServer start:deployment` | Starts compiled deployment worker |
+| `pnpm --filter DeployMeServer start:outbox` | Starts compiled outbox dispatcher |
+| `pnpm --filter DeployMeServer admin:bootstrap <email> "<reason>"` | Bootstraps the first `SUPER_ADMIN` user |
 
 ---
 
-## ✨ Features & Architecture
+## 🧪 Testing & CI
+
+The backend test runner (`server/scripts/test-runner.mjs`) reads `server/.env.test` and enforces isolated test-only credentials (`127.0.0.1:55432/deployme_test` and `127.0.0.1:56379/0`) so tests never touch a development or production database.
+
+### 1. Create `server/.env.test`
+
+**macOS / Linux (Bash):**
+
+```bash
+cp server/.env.test.example server/.env.test
+```
+
+**Windows (PowerShell):**
+
+```powershell
+Copy-Item server\.env.test.example server\.env.test
+```
+
+### 2. Run Unit Tests & Checks (No Docker Required)
+
+```bash
+pnpm db:generate
+pnpm typecheck
+pnpm typecheck:test
+pnpm --filter deployme-app lint
+pnpm test
+```
+
+### 3. Run Integration Tests (Requires Docker)
+
+```bash
+pnpm --filter DeployMeServer test:services:up
+pnpm --filter DeployMeServer test:db:migrate
+pnpm --filter DeployMeServer test:integration
+```
+
+To run a single test file serially or stop the test containers afterward:
+
+```bash
+pnpm --filter DeployMeServer test:serial test/integration/admin/user-status-http.test.ts
+pnpm --filter DeployMeServer test:services:stop
+```
+
+All of these steps mirror [`.github/workflows/ci.yml`](./.github/workflows/ci.yml), which runs automatically on pushes to `main` and pull requests.
+
+---
+
+## ✨ Key Features & Architecture
 
 ### 1. Authentication & Social OAuth 2.0
-- **Google & GitHub OAuth**: Complete OAuth 2.0 flow with state verification, access token exchange, verified profile & email resolution, and seamless user provisioning (`/auth/oauth/start`, `/auth/oauth/callback`).
-- **Encrypted Secret & Token Storage**: Authenticated AES-256-GCM symmetric encryption with Additional Authenticated Data (AAD) for project environment secrets and GitHub access tokens.
-- **Email OTP**: Secure six-digit passwordless email verification via Resend.
-- **Session Management**: Cryptographically random opaque tokens stored with expiration and user agent tracking.
+- **Google & GitHub OAuth**: OAuth 2.0 flow with state verification, access token exchange, verified profile/email resolution, and user provisioning.
+- **Email OTP**: Passwordless six-digit email verification via Resend.
+- **Encrypted Storage & Sessions**: AES-256-GCM symmetric encryption with AAD for project secrets and GitHub tokens, plus HTTP-only opaque session cookies scoped per hostname.
 
 ### 2. Zero-Config "Upload and Deploy" (No GitHub Required)
-- **Direct File & Folder Uploads**: Publish static websites instantly by dragging and dropping files or selecting a folder without connecting a GitHub account.
-- **Smart Website Root Detection**: Automatically detects enclosed folder wrappers (e.g. `dist/`, `build/`, `public/`) containing `index.html` and normalizes paths so `index.html` is served as the website root.
-- **Client & Server Guardrails**: Warns users if unbuilt source files (`package.json`, `tsconfig.json`, `.tsx`) are uploaded. Rejects executable/server scripts (`.exe`, `.sh`, `.php`), path traversals, null bytes, and sensitive files (`.env`, `.git`, private keys).
-- **Redeployment Flow**: Upload updated builds directly to existing upload-based projects while preserving subdomain routing, team permissions, and deployment history.
-- **Strict Quotas & Limits**: Supports up to 1,000 files, 100 MB aggregate upload size, 25 MB single-file limit, directory depth up to 16, and max 2 concurrent upload sessions per user.
+- **Direct File & Folder Uploads**: Drag and drop pre-built static site folders (`dist/`, `build/`, `out/`, or static HTML) directly in the browser.
+- **Smart Root Detection & Guardrails**: Unwraps single wrapper directories containing `index.html`, warns on unbuilt source files (`package.json`, `tsconfig.json`, `.tsx`), and rejects executables, path traversals, and secret files (`.env`, `.git`, keys).
+- **Quotas**: Up to 1,000 files, 100 MB total upload size, 25 MB per file, max depth 16, and up to 2 concurrent upload sessions per user.
 
-### 3. Multi-Tenant Subdomain Architecture & Edge Delivery
-- **Team-Only Project Collaboration**: Personal projects belong to a single owner, while team projects derive access strictly from `TeamMembership` roles (`OWNER`, `MANAGER`, `MEMBER`).
-- **Host-Aware Routing**: `proxy.ts` routes requests based on subdomain:
-  - Standard user app on `http://localhost:3001`
-  - Admin dashboard on `http://admin.localhost:3001`
-- **Edge Static Delivery**: High-performance streaming proxy for built static sites (`https://<subdomain>.deployme.in` and `/sites/:subdomain/*`) directly from Cloudflare R2 object storage with path traversal protection, clean URL resolution, and SPA fallback.
+### 3. Multi-Tenant Subdomain Routing & Edge Delivery
+- **Host-Aware Routing**: `app/src/proxy.ts` separates the user app (`http://localhost:3001`) from the admin portal (`http://admin.localhost:3001`).
+- **Team Collaboration**: Personal projects belong to a single owner; team projects use `TeamMembership` roles (`OWNER`, `MANAGER`, `MEMBER`) plus explicit `View`, `Deploy`, and `Manage` project grants.
+- **Edge Static Delivery**: Streams built static assets from Cloudflare R2 (`https://<subdomain>.deployme.in` and `/sites/:subdomain/*`) with clean URL resolution and optional SPA fallback.
 
-### 4. Containerized Build Isolation
-- **Docker Build Runner**: Executes untrusted user repository builds inside isolated, memory-capped, CPU-constrained Docker containers with drop-all Linux capabilities and disabled network.
-- **Offline Dependency Cache**: Pre-cached dependencies for npm and pnpm builds for speed and reproducibility.
-- **Resource Measurement**: Live tracking of build duration, peak RAM utilization, and CPU usage.
-
-### 5. Platform Administration & Governance
-- **Multi-Tenant Administration Portal**: Dedicated admin subdomain (`http://admin.localhost:3001` or `/admin/*`) with clean URLs, host-aware routing, and strict authorization.
-- **Role Hierarchy & Separation**:
-  - Platform roles: `SUPER_ADMIN`, `SITE_ADMIN`, `USER`.
-  - Team roles: `OWNER`, `MANAGER`, `MEMBER`.
-  - Platform administrators have inspection and governance capabilities without implicit team membership or deployment powers.
-- **Admin Dashboard**: Real-time platform metrics showing users, teams, active vs archived projects, deployment counts by lifecycle status, UTC generation timestamps, and refresh controls.
-- **Platform-Wide Teams Directory (`/teams`)**: Search by name or slug with cursor pagination, member counts, active vs archived project statistics, and multi-owner attribution.
-- **Team Details View (`/teams/:teamId`)**: Full breakdown of team metadata, members with identity and status, team projects with archive state and latest deployment status, and invitation summaries (with strict omission of token hashes).
-- **User Directory & Details (`/users`, `/users/:userId`)**: Search and pagination of user accounts, personal projects, team memberships with team roles, and administrative controls (account suspension with mandatory audit reason; platform role changes restricted to `SUPER_ADMIN`).
-- **Platform Projects & Controls (`/projects`, `/projects/:projectId`)**: Search personal and team projects, inspect build measurements and resource usage, cancel stuck builds, and archive/restore projects.
-- **Operational Status & Health (`/health`)**: Health monitoring checking PostgreSQL connectivity, Redis responsiveness, BullMQ deployment worker presence, and outbox dispatcher presence.
-- **System Logs & Live Monitoring (`/logs`)**: Ring-buffered logs across API requests, BullMQ workers, and system events with real-time auto-refresh and filtering.
-- **Audit Trails (`/audit`)**: Super Admin exclusive audit viewer with actor attribution, affected entity, action type, client IP, timestamp, and metadata.
-- **Strict Data Privacy**: User session tokens, OTP secrets, GitHub access tokens, and passwords are never exposed through administrative endpoints.
-
-### 6. Thoughtful, Uncluttered UI
-- **Dashboard Stat Ribbon**: Key project and deployment indicators directly visible at a glance.
-- **Direct Live Links**: Instant access to published subdomains and deployment activity logs from project cards.
-- **Clean Social Login Dividers**: Polished authentication form with GitHub and Google SSO options.
+### 4. Containerized Build Isolation & Governance
+- **Docker Build Runner**: Builds GitHub repositories inside non-root, read-only, network-disabled, memory/CPU-capped Linux containers with offline npm/pnpm tarball preparation and live resource/SSE log streaming.
+- **Platform Administration**: Dedicated admin portal with platform roles (`SUPER_ADMIN`, `SITE_ADMIN`, `USER`), user suspension, project controls, system health (`/health`), ring-buffered logs (`/logs`), and audit trails (`/audit`).
 
 ---
 
-## 🚀 Getting Started
+## 📤 Pushing Changes to Git
 
-### Prerequisites
-- **Node.js**: `>= 22.15.0 < 23`
-- **pnpm**: `12.x`
-- **PostgreSQL**: `16+` (Default: `localhost:5432/deployme`)
-- **Redis**: `7+` (Default: `localhost:6379`)
-- **Docker Desktop**: For isolated build executions
-
-### 1. Clone & Install Dependencies
+Secrets and local environment files (`server/.env`, `server/.env.test`, `app/.env.local`) and generated artifacts (`dist/`, `.next/`, `server/src/generated/prisma/`) are excluded by `.gitignore`. Before pushing:
 
 ```bash
-git clone <repo-url> deployme-final
-cd deployme-final
-pnpm install
+git status
+pnpm typecheck
+pnpm --filter deployme-app lint
+pnpm test
+git add .
+git commit -m "Describe your changes"
+git push origin main
 ```
-
-### 2. Configure Environment Variables
-
-The repository comes configured with working development defaults. If adjusting secrets:
-
-- **Backend Configuration**: `server/.env`
-  - `DATABASE_URL`: PostgreSQL connection string
-  - `REDIS_URL`: Redis connection string
-  - `PROJECT_SECRET_ENCRYPTION_KEY` (or `ENCRYPTION_KEY`): 32-byte hex key (64 characters) for project secret encryption
-  - `GITHUB_TOKEN_ENCRYPTION_KEY`: 32-byte hex key (64 characters) for GitHub token encryption
-  - `DEPLOY_DOMAIN`: Public edge delivery domain (default: `deployme.in`)
-  - `OTP_SECRET`: Random 32+ character secret for OTP token hashing
-  - `AUTH_GITHUB_ID` / `AUTH_GITHUB_SECRET`: GitHub OAuth app credentials
-  - `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET`: Google OAuth app credentials
-  - `R2_BUCKET_NAME` / `R2_ENDPOINT` / `R2_ACCESS_KEY_ID` / `R2_SECRET_ACCESS_KEY`: Cloudflare R2 credentials
-
-- **Frontend Configuration**: `app/.env.local`
-  - `BACKEND_URL`: `http://localhost:3000`
-  - `APP_ORIGIN`: `http://localhost:3001`
-  - `ADMIN_ORIGIN`: `http://admin.localhost:3001`
-
-### 3. Database Migration
-
-```bash
-pnpm db:migrate
-```
-
-### 4. Start the Application
-
-```bash
-pnpm dev
-```
-
-Open [http://localhost:3001](http://localhost:3001) in your browser.
-To access admin features, sign in with an account having `SITE_ADMIN` or `SUPER_ADMIN` platform role and visit [http://admin.localhost:3001](http://admin.localhost:3001).
-
-### 5. Publishing via "Upload and Deploy"
-
-1. Sign in to DeployMe at [http://localhost:3001](http://localhost:3001).
-2. Click **"New Project"** in the top navigation.
-3. Select the **"Upload files"** tab.
-4. Drag & drop your pre-built static site folder (e.g. `dist/`, `build/`, or static HTML folder) or click **"Choose folder"** / **"Choose files"**.
-   > **Note for React/Vite/Next.js/Vue users**: DeployMe hosts pre-built static assets. Build your site locally first (`npm run build`) and upload the output folder (typically `dist/` or `out/`).
-5. Choose your project owner (personal workspace or a team you manage).
-6. Enter a project name and an available subdomain.
-7. (Optional) Check **"Enable Single Page Application (SPA) fallback"** if using client-side routing.
-8. Click **"Upload and deploy"**. Your site will be published with live progress tracking and immediate public delivery!
-
