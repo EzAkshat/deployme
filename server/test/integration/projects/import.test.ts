@@ -202,11 +202,12 @@ describe('personal project import idempotency', () => {
     });
 
     assert.deepEqual(deployment.buildSettings, {
-      version: 1,
+      version: 2,
       rootDirectory: '.',
       installCommand: '',
       buildCommand: '',
       outputDirectory: '.',
+      publicBuildVariables: {},
     });
   });
 

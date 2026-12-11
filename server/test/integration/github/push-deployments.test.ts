@@ -172,11 +172,12 @@ describe('GitHub push deployment creation', () => {
     assert.equal(deployment.status, 'PENDING');
     assert.equal(deployment.commitSha, COMMIT_SHA);
     assert.deepEqual(deployment.buildSettings, {
-      version: 1,
+      version: 2,
       rootDirectory: '.',
       installCommand: '',
       buildCommand: 'echo original-build',
       outputDirectory: '.',
+      publicBuildVariables: {},
     });
 
     assert.deepEqual(events[0]?.payload, {
