@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.pnp/
+
+# Build output
+dist/
+build/
+out/
+.next/
+.nuxt/
+coverage/
+
+# Generated files
+*.min.js
+*.min.css
+*.map
+
+# Cache and temporary files
+.cache/
+.turbo/
+.parcel-cache/
+
+# Environment files
+.env
+.env.*
+
+# Logs
+*.log
+
+# Package manager lockfiles
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+bun.lock
+bun.lockb

@@ -1,0 +1,170 @@
+<mxGraphModel adaptiveColors="auto" dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="title" value="&lt;b&gt;Figure 4.1: DeployMe Use Case Diagram — Authentication, GitHub Integration, and Direct Static Upload&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Times New Roman;fontSize=14;fontColor=#1A1A1A;" vertex="1" parent="1">
+      <mxGeometry x="30" y="15" width="1110" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="boundary" value="&lt;b&gt;DeployMe Platform — Authentication, GitHub Integration &amp;amp; Direct Static Upload&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=top;spacingTop=8;fillColor=#FAFAFA;strokeColor=#1A1A1A;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="210" y="55" width="730" height="740" as="geometry"/>
+    </mxCell>
+    <mxCell id="actor-visitor" value="&lt;b&gt;Visitor&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="75" y="110" width="40" height="75" as="geometry"/>
+    </mxCell>
+    <mxCell id="actor-user" value="&lt;b&gt;Authenticated&lt;br&gt;User&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="75" y="420" width="40" height="75" as="geometry"/>
+    </mxCell>
+    <mxCell id="actor-resend" value="&amp;lt;&amp;lt;External System&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Email Service&lt;br&gt;(Resend)&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F0F0F0;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="1035" y="45" width="40" height="75" as="geometry"/>
+    </mxCell>
+    <mxCell id="actor-google" value="&amp;lt;&amp;lt;External System&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Google Identity&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F0F0F0;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="1035" y="195" width="40" height="75" as="geometry"/>
+    </mxCell>
+    <mxCell id="actor-github" value="&amp;lt;&amp;lt;External System&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;GitHub Platform&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F0F0F0;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="1035" y="425" width="40" height="75" as="geometry"/>
+    </mxCell>
+    <mxCell id="actor-r2" value="&amp;lt;&amp;lt;External System&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Cloudflare R2&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F0F0F0;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="1035" y="635" width="40" height="75" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-otp" value="Sign In with Email OTP" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="255" y="85" width="185" height="46" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-verify-otp" value="Verify OTP Code" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="660" y="115" width="175" height="46" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-oauth" value="Sign In with Social OAuth 2.0" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="255" y="162" width="195" height="46" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-onboarding" value="Complete Onboarding Profile" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="615" y="218" width="195" height="44" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-profile" value="Update User Profile" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="415" y="302" width="180" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-sessions" value="Manage Active Sessions" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="415" y="352" width="185" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-logout" value="Sign Out" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="415" y="402" width="160" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-gh-connect" value="Connect GitHub Account" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="415" y="452" width="190" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-gh-browse" value="Browse Repositories &amp;amp; Branches" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="415" y="504" width="205" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-gh-inspect" value="Autodetect Build Configuration" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="415" y="556" width="205" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-gh-disconnect" value="Disconnect GitHub Account" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="415" y="606" width="195" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-upload-deploy" value="Upload &amp;amp; Deploy Static Site" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="380" y="660" width="195" height="46" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-upload-validate" value="Validate &amp;amp; Hash Static Bundle" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="700" y="660" width="210" height="46" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-upload-redeploy" value="Redeploy Existing Upload Project" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="255" y="730" width="215" height="46" as="geometry"/>
+    </mxCell>
+    <mxCell id="note-redeploy" value="&lt;i&gt;{guard: requires DEPLOY permission — Project Owner / Team Manager+}&lt;/i&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=12;align=left;spacingLeft=8;fillColor=#FFFFFF;strokeColor=#666666;strokeWidth=1;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="530" y="734" width="235" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="note-edge" value="" style="dashed=1;endArrow=none;html=1;strokeColor=#666666;strokeWidth=1;" edge="1" source="uc-upload-redeploy" target="note-redeploy" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="gen-user-visitor" value="" style="endArrow=block;endFill=0;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;" edge="1" source="actor-user" target="actor-visitor" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a1" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-visitor" target="uc-otp" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a2" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-visitor" target="uc-oauth" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a3" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-user" target="uc-onboarding" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="275" y="282"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="a4" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-user" target="uc-profile" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a5" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-user" target="uc-sessions" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a6" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-user" target="uc-logout" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a7" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-user" target="uc-gh-connect" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a8" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-user" target="uc-gh-browse" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a9" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-user" target="uc-gh-inspect" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a10" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-user" target="uc-gh-disconnect" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a11" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-user" target="uc-upload-deploy" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a12" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-user" target="uc-upload-redeploy" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ext1" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="uc-otp" target="actor-resend" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ext2" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="uc-oauth" target="actor-google" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ext3" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="uc-oauth" target="actor-github" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ext4" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="uc-gh-connect" target="actor-github" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ext5" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="uc-gh-browse" target="actor-github" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ext6" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="uc-gh-inspect" target="actor-github" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ext7" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;exitX=0.9;exitY=0.15;exitDx=0;exitDy=0;" edge="1" source="uc-upload-deploy" target="actor-r2" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="640" y="638"/>
+          <mxPoint x="955" y="638"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ext8" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;exitX=0.8;exitY=1;exitDx=0;exitDy=0;" edge="1" source="uc-upload-redeploy" target="actor-r2" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="427" y="788"/>
+          <mxPoint x="965" y="788"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="inc1" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="dashed=1;endArrow=open;endFill=0;html=1;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="uc-otp" target="uc-verify-otp" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="inc2" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="dashed=1;endArrow=open;endFill=0;html=1;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="uc-upload-deploy" target="uc-upload-validate" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="extn1" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;&lt;br&gt;[first-time user]" style="dashed=1;endArrow=open;endFill=0;html=1;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="uc-onboarding" target="uc-otp" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="extn2" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;&lt;br&gt;[first-time user]" style="dashed=1;endArrow=open;endFill=0;html=1;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="uc-onboarding" target="uc-oauth" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="inc3" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="dashed=1;endArrow=open;endFill=0;html=1;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="uc-upload-redeploy" target="uc-upload-validate" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

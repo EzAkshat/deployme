@@ -1,0 +1,302 @@
+<mxGraphModel adaptiveColors="auto" dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="title" value="&lt;b&gt;Figure 4.4: User Registration and Authentication Activity Diagram (Email OTP &amp;amp; Social OAuth 2.0)&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Times New Roman;fontSize=13;fontColor=#1A1A1A;" vertex="1" parent="1">
+      <mxGeometry x="25" y="12" width="1120" height="28" as="geometry"/>
+    </mxCell>
+    <mxCell id="lane-browser" value="&lt;b&gt;Browser Client&lt;/b&gt;" style="swimlane;html=1;startSize=30;horizontal=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="25" y="48" width="220" height="750" as="geometry"/>
+    </mxCell>
+    <mxCell id="init" value="" style="ellipse;fillColor=#1A1A1A;strokeColor=#1A1A1A;" vertex="1" parent="lane-browser">
+      <mxGeometry x="99" y="42" width="22" height="22" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-choose" value="Open /login &amp;amp; Choose Method" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-browser">
+      <mxGeometry x="30" y="82" width="160" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="dec-method" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-browser">
+      <mxGeometry x="89" y="142" width="42" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-otp-email" value="Submit Email Address" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-browser">
+      <mxGeometry x="45" y="212" width="150" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-otp-code" value="Enter 6-Digit OTP Code" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-browser">
+      <mxGeometry x="45" y="282" width="150" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-oauth-click" value="Select Google / GitHub" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-browser">
+      <mxGeometry x="45" y="405" width="150" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="dec-onboard" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-browser">
+      <mxGeometry x="94" y="555" width="40" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-onboard" value="Redirect /onboarding" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-browser">
+      <mxGeometry x="10" y="620" width="95" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-dash" value="Redirect /dashboard" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-browser">
+      <mxGeometry x="115" y="620" width="95" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-ok-ring" value="" style="ellipse;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-browser">
+      <mxGeometry x="101" y="685" width="26" height="26" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-ok-dot" value="" style="ellipse;fillColor=#1A1A1A;strokeColor=#1A1A1A;" vertex="1" parent="lane-browser">
+      <mxGeometry x="107" y="691" width="14" height="14" as="geometry"/>
+    </mxCell>
+    <mxCell id="lane-bff" value="&lt;b&gt;Next.js BFF&lt;/b&gt;" style="swimlane;html=1;startSize=30;horizontal=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="245" y="48" width="205" height="750" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-bff-otp" value="POST /auth/request-otp" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-bff">
+      <mxGeometry x="22" y="212" width="160" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-bff-verify" value="POST /auth/verify-otp" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-bff">
+      <mxGeometry x="22" y="282" width="160" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-bff-oauth" value="POST /auth/oauth/start" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-bff">
+      <mxGeometry x="22" y="405" width="160" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-bff-cb" value="/integrations/oauth/callback" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-bff">
+      <mxGeometry x="15" y="475" width="175" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-cookie" value="Relay / Apply Session Cookie&lt;br&gt;(saveSessionCookie to Browser)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-bff">
+      <mxGeometry x="12" y="688" width="180" height="44" as="geometry"/>
+    </mxCell>
+    <mxCell id="lane-api" value="&lt;b&gt;Express API&lt;/b&gt;" style="swimlane;html=1;startSize=30;horizontal=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="450" y="48" width="235" height="750" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-api-otp" value="Validate Origin &amp;amp; Rate Limit" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-api">
+      <mxGeometry x="30" y="212" width="175" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-api-verify" value="Verify HMAC Digest &amp;amp; Attempts" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-api">
+      <mxGeometry x="25" y="282" width="185" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-otp-err" value="Return 400 Invalid / Expired" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#EBEBEB;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-api">
+      <mxGeometry x="25" y="348" width="170" height="36" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-otp-ring" value="" style="ellipse;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-api">
+      <mxGeometry x="204" y="354" width="24" height="24" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-otp-dot" value="" style="ellipse;fillColor=#1A1A1A;strokeColor=#1A1A1A;" vertex="1" parent="lane-api">
+      <mxGeometry x="210" y="360" width="12" height="12" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-api-oauth" value="Validate Origin, Rate Limit&lt;br&gt;&amp;amp; Generate State URL" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-api">
+      <mxGeometry x="22" y="402" width="190" height="44" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-api-cb" value="Rate Limit, Exchange Code&lt;br&gt;&amp;amp; Verify Email" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-api">
+      <mxGeometry x="22" y="472" width="190" height="44" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-oauth-err" value="Return 400 / 403 Error" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#EBEBEB;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-api">
+      <mxGeometry x="25" y="534" width="165" height="34" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-oauth-ring" value="" style="ellipse;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-api">
+      <mxGeometry x="200" y="539" width="24" height="24" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-oauth-dot" value="" style="ellipse;fillColor=#1A1A1A;strokeColor=#1A1A1A;" vertex="1" parent="lane-api">
+      <mxGeometry x="206" y="545" width="12" height="12" as="geometry"/>
+    </mxCell>
+    <mxCell id="dec-susp" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-api">
+      <mxGeometry x="97" y="582" width="40" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-susp-err" value="Reject 403 Suspended" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#EBEBEB;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-api">
+      <mxGeometry x="15" y="636" width="145" height="32" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-susp-ring" value="" style="ellipse;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-api">
+      <mxGeometry x="172" y="640" width="24" height="24" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-susp-dot" value="" style="ellipse;fillColor=#1A1A1A;strokeColor=#1A1A1A;" vertex="1" parent="lane-api">
+      <mxGeometry x="178" y="646" width="12" height="12" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-api-cookie" value="Issue Set-Cookie Header&lt;br&gt;(HttpOnly, SameSite=Lax)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-api">
+      <mxGeometry x="22" y="688" width="190" height="44" as="geometry"/>
+    </mxCell>
+    <mxCell id="lane-db" value="&lt;b&gt;PostgreSQL &amp;amp; Redis&lt;/b&gt;" style="swimlane;html=1;startSize=30;horizontal=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="685" y="48" width="230" height="750" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-db-otp" value="Persist OtpChallenge (HMAC)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-db">
+      <mxGeometry x="22" y="212" width="185" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="dec-otp" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-db">
+      <mxGeometry x="75" y="281" width="40" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-otp-user" value="Find / Provision User" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-db">
+      <mxGeometry x="35" y="346" width="165" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-db-state" value="Persist OAuthLoginChallenge" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-db">
+      <mxGeometry x="22" y="405" width="185" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="dec-oauth" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-db">
+      <mxGeometry x="75" y="474" width="40" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-oauth-user" value="Link Connection / User" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-db">
+      <mxGeometry x="35" y="534" width="165" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="merge-auth" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-db">
+      <mxGeometry x="97" y="584" width="36" height="36" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-session" value="Create Session (SHA-256 Hash)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-db">
+      <mxGeometry x="22" y="690" width="185" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="lane-ext" value="&lt;b&gt;External Providers&lt;/b&gt;" style="swimlane;html=1;startSize=30;horizontal=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="915" y="48" width="225" height="750" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-ext-resend" value="Resend: Email 6-Digit OTP" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-ext">
+      <mxGeometry x="22" y="212" width="180" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-ext-oauth" value="Google / GitHub Consent" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-ext">
+      <mxGeometry x="22" y="405" width="180" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="c1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="init" target="act-choose" parent="lane-browser">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-choose" target="dec-method" parent="lane-browser">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c3" value="[Email OTP]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="dec-method" target="act-otp-email" parent="lane-browser">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c4" value="[OAuth 2.0]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="dec-method" target="act-oauth-click" parent="lane-browser">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="22" y="163"/>
+          <mxPoint x="22" y="424"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="c5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-otp-email" target="act-bff-otp" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-bff-otp" target="act-api-otp" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-api-otp" target="act-db-otp" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-db-otp" target="act-ext-resend" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="act-ext-resend" target="act-otp-code" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1027" y="315"/>
+          <mxPoint x="145" y="315"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="c10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-otp-code" target="act-bff-verify" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-bff-verify" target="act-api-verify" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-api-verify" target="dec-otp" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c13" value="[invalid]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="dec-otp" target="act-otp-err" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="780" y="382"/>
+          <mxPoint x="560" y="382"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="c14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-otp-err" target="final-otp-ring" parent="lane-api">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c15" value="[valid]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="dec-otp" target="act-otp-user" parent="lane-db">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="act-otp-user" target="merge-auth" parent="lane-db">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="218" y="365"/>
+          <mxPoint x="218" y="572"/>
+          <mxPoint x="115" y="572"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="c17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-oauth-click" target="act-bff-oauth" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-bff-oauth" target="act-api-oauth" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-api-oauth" target="act-db-state" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-db-state" target="act-ext-oauth" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="act-ext-oauth" target="act-bff-cb" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1027" y="508"/>
+          <mxPoint x="347" y="508"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="c22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-bff-cb" target="act-api-cb" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-api-cb" target="dec-oauth" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c24" value="[invalid / unverified]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="dec-oauth" target="act-oauth-err" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="780" y="570"/>
+          <mxPoint x="557" y="570"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="c25" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-oauth-err" target="final-oauth-ring" parent="lane-api">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c26" value="[verified]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="dec-oauth" target="act-oauth-user" parent="lane-db">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-oauth-user" target="merge-auth" parent="lane-db">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c28" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="merge-auth" target="dec-susp" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c29" value="[suspended]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="dec-susp" target="act-susp-err" parent="lane-api">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c30" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-susp-err" target="final-susp-ring" parent="lane-api">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c31" value="[active]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="dec-susp" target="act-session" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="665" y="650"/>
+          <mxPoint x="665" y="758"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="c32a" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="act-session" target="act-api-cookie" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c32b" value="Set-Cookie" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="act-api-cookie" target="act-cookie" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c33" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="act-cookie" target="dec-onboard" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="255" y="758"/>
+          <mxPoint x="255" y="623"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="c34" value="[new]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="dec-onboard" target="act-onboard" parent="lane-browser">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c35" value="[existing]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="dec-onboard" target="act-dash" parent="lane-browser">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c36" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-onboard" target="final-ok-ring" parent="lane-browser">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c37" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-dash" target="final-ok-ring" parent="lane-browser">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

@@ -1,0 +1,297 @@
+<mxGraphModel adaptiveColors="auto" dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="title" value="&lt;b&gt;Figure 4.6: Direct Static Upload (&quot;Upload and Deploy&quot;) and Edge Delivery Activity Diagram&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Times New Roman;fontSize=13;fontColor=#1A1A1A;" vertex="1" parent="1">
+      <mxGeometry x="25" y="10" width="1120" height="28" as="geometry"/>
+    </mxCell>
+    <mxCell id="lane-browser" value="&lt;b&gt;Browser Client&lt;/b&gt;" style="swimlane;html=1;startSize=30;horizontal=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="25" y="45" width="230" height="755" as="geometry"/>
+    </mxCell>
+    <mxCell id="init" value="" style="ellipse;fillColor=#1A1A1A;strokeColor=#1A1A1A;" vertex="1" parent="lane-browser">
+      <mxGeometry x="104" y="34" width="20" height="20" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-select" value="Select Static Files / Folder" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-browser">
+      <mxGeometry x="30" y="68" width="170" height="36" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-inspect" value="Strip Wrapper (dist/ / build/)&lt;br&gt;&amp;amp; Compute File SHA-256" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-browser">
+      <mxGeometry x="25" y="120" width="180" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="dec-client" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-browser">
+      <mxGeometry x="95" y="176" width="40" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-client-block" value="Block Unsafe / Warn Unbuilt" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#EBEBEB;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-browser">
+      <mxGeometry x="15" y="232" width="155" height="34" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-cli-ring" value="" style="ellipse;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-browser">
+      <mxGeometry x="184" y="237" width="24" height="24" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-cli-dot" value="" style="ellipse;fillColor=#1A1A1A;strokeColor=#1A1A1A;" vertex="1" parent="lane-browser">
+      <mxGeometry x="190" y="243" width="12" height="12" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-send-files" value="Stream File per Manifest" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-browser">
+      <mxGeometry x="25" y="325" width="180" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="init-edge" value="" style="ellipse;fillColor=#1A1A1A;strokeColor=#1A1A1A;" vertex="1" parent="lane-browser">
+      <mxGeometry x="16" y="549" width="20" height="20" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-edge-req" value="GET &amp;lt;sub&amp;gt;.deployme.in/&amp;lt;path&amp;gt;" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-browser">
+      <mxGeometry x="52" y="540" width="166" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-render" value="Render Delivered Static Site" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-browser">
+      <mxGeometry x="62" y="646" width="156" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-ok-ring" value="" style="ellipse;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-browser">
+      <mxGeometry x="16" y="653" width="24" height="24" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-ok-dot" value="" style="ellipse;fillColor=#1A1A1A;strokeColor=#1A1A1A;" vertex="1" parent="lane-browser">
+      <mxGeometry x="22" y="659" width="12" height="12" as="geometry"/>
+    </mxCell>
+    <mxCell id="lane-bff" value="&lt;b&gt;Next.js BFF Proxy&lt;/b&gt;" style="swimlane;html=1;startSize=30;horizontal=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="255" y="45" width="200" height="755" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-bff-init" value="POST /api/uploads/initialize" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-bff">
+      <mxGeometry x="15" y="177" width="170" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-bff-file" value="POST /api/uploads/:id/file" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-bff">
+      <mxGeometry x="15" y="325" width="170" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-bff-fin" value="POST /api/uploads/:id/finalize" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-bff">
+      <mxGeometry x="15" y="434" width="170" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="lane-api" value="&lt;b&gt;Express API &amp;amp; Edge Proxy&lt;/b&gt;" style="swimlane;html=1;startSize=30;horizontal=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="455" y="45" width="245" height="755" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-api-val" value="Validate Quotas &amp;amp; Manifest&lt;br&gt;(&amp;lt;=1,000 files, &amp;lt;=100 MB, &amp;lt;=25 MB)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-api">
+      <mxGeometry x="18" y="173" width="208" height="44" as="geometry"/>
+    </mxCell>
+    <mxCell id="dec-val" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-api">
+      <mxGeometry x="102" y="226" width="38" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-val-err" value="Return 400 / 429 Rejected" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#EBEBEB;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-api">
+      <mxGeometry x="18" y="274" width="165" height="32" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-val-ring" value="" style="ellipse;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-api">
+      <mxGeometry x="196" y="278" width="24" height="24" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-val-dot" value="" style="ellipse;fillColor=#1A1A1A;strokeColor=#1A1A1A;" vertex="1" parent="lane-api">
+      <mxGeometry x="202" y="284" width="12" height="12" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-api-sha" value="Verify SHA-256 &amp;amp; Bytes" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-api">
+      <mxGeometry x="28" y="325" width="188" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-api-fin" value="Verify Completeness &amp;amp; Promote" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-api">
+      <mxGeometry x="22" y="434" width="200" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-edge-lookup" value="Sanitize Path &amp;amp; Read _routes" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-api">
+      <mxGeometry x="22" y="540" width="200" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="dec-route" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-api">
+      <mxGeometry x="103" y="592" width="38" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-route-404" value="404 Site Not Found" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#EBEBEB;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10;" vertex="1" parent="lane-api">
+      <mxGeometry x="12" y="646" width="102" height="32" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-r404-ring" value="" style="ellipse;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-api">
+      <mxGeometry x="51" y="688" width="22" height="22" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-r404-dot" value="" style="ellipse;fillColor=#1A1A1A;strokeColor=#1A1A1A;" vertex="1" parent="lane-api">
+      <mxGeometry x="56" y="693" width="12" height="12" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-410" value="410 Gone (Archived)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#EBEBEB;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10;" vertex="1" parent="lane-api">
+      <mxGeometry x="126" y="646" width="108" height="32" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-410-ring" value="" style="ellipse;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-api">
+      <mxGeometry x="169" y="688" width="22" height="22" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-410-dot" value="" style="ellipse;fillColor=#1A1A1A;strokeColor=#1A1A1A;" vertex="1" parent="lane-api">
+      <mxGeometry x="174" y="693" width="12" height="12" as="geometry"/>
+    </mxCell>
+    <mxCell id="lane-db" value="&lt;b&gt;PostgreSQL&lt;/b&gt;" style="swimlane;html=1;startSize=30;horizontal=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="700" y="45" width="215" height="755" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-db-init" value="TX: Create UploadSession +&lt;br&gt;Deployment (PENDING)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-db">
+      <mxGeometry x="18" y="224" width="178" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-db-ready" value="Mark UploadSession COMPLETED&lt;br&gt;&amp;amp; Deployment READY" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-db">
+      <mxGeometry x="15" y="432" width="185" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="lane-r2" value="&lt;b&gt;Cloudflare R2&lt;/b&gt;" style="swimlane;html=1;startSize=30;horizontal=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="915" y="45" width="225" height="755" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-r2-put" value="Store Verified Static Object" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-r2">
+      <mxGeometry x="22" y="325" width="180" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="dec-more-files" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-r2">
+      <mxGeometry x="93" y="378" width="38" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-r2-route" value="Write _routes/&amp;lt;sub&amp;gt;.json Manifest" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-r2">
+      <mxGeometry x="18" y="434" width="188" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-pub-ring" value="" style="ellipse;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-r2">
+      <mxGeometry x="100" y="484" width="24" height="24" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-pub-dot" value="" style="ellipse;fillColor=#1A1A1A;strokeColor=#1A1A1A;" vertex="1" parent="lane-r2">
+      <mxGeometry x="106" y="490" width="12" height="12" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-r2-resolve" value="Resolve Asset Key in R2&lt;br&gt;(Exact / .html / index.html)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-r2">
+      <mxGeometry x="18" y="540" width="188" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="dec-obj" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-r2">
+      <mxGeometry x="93" y="592" width="38" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-r2-read" value="Stream Static Asset&lt;br&gt;(MIME + Cache)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10;" vertex="1" parent="lane-r2">
+      <mxGeometry x="10" y="646" width="104" height="36" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-obj-404" value="Return 404 / 404.html" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#EBEBEB;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10;" vertex="1" parent="lane-r2">
+      <mxGeometry x="122" y="646" width="95" height="36" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-o404-ring" value="" style="ellipse;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-r2">
+      <mxGeometry x="158" y="692" width="22" height="22" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-o404-dot" value="" style="ellipse;fillColor=#1A1A1A;strokeColor=#1A1A1A;" vertex="1" parent="lane-r2">
+      <mxGeometry x="163" y="697" width="12" height="12" as="geometry"/>
+    </mxCell>
+    <mxCell id="sep-line" value="" style="line;strokeWidth=1.5;dashed=1;dashPattern=6 4;strokeColor=#666666;fillColor=none;" vertex="1" parent="1">
+      <mxGeometry x="25" y="562" width="1115" height="8" as="geometry"/>
+    </mxCell>
+    <mxCell id="sep-label-a" value="&lt;i&gt;Part A: Upload Session Initialization, Per-File Upload Loop, and Atomic Finalization&lt;/i&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;fontFamily=Times New Roman;fontSize=10;fontColor=#333333;" vertex="1" parent="1">
+      <mxGeometry x="32" y="542" width="440" height="18" as="geometry"/>
+    </mxCell>
+    <mxCell id="sep-label-b" value="&lt;i&gt;Part B: Independent Visitor HTTP Edge Delivery Request&lt;/i&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;fontFamily=Times New Roman;fontSize=10;fontColor=#333333;" vertex="1" parent="1">
+      <mxGeometry x="32" y="568" width="320" height="18" as="geometry"/>
+    </mxCell>
+    <mxCell id="u1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="init" target="act-select" parent="lane-browser">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-select" target="act-inspect" parent="lane-browser">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-inspect" target="dec-client" parent="lane-browser">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u4" value="[blocked]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="dec-client" target="act-client-block" parent="lane-browser">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-client-block" target="final-cli-ring" parent="lane-browser">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u6" value="[valid]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="dec-client" target="act-bff-init" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-bff-init" target="act-api-val" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-api-val" target="dec-val" parent="lane-api">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u9" value="[invalid]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="dec-val" target="act-val-err" parent="lane-api">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-val-err" target="final-val-ring" parent="lane-api">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u11" value="[valid]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="dec-val" target="act-db-init" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="act-db-init" target="act-send-files" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="807" y="346"/>
+          <mxPoint x="140" y="346"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="u13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-send-files" target="act-bff-file" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-bff-file" target="act-api-sha" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-api-sha" target="act-r2-put" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u15-dec" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-r2-put" target="dec-more-files" parent="lane-r2">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u16-loop" value="[more files]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" source="dec-more-files" target="act-send-files" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="140" y="442"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="u16-done" value="[all files uploaded]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="dec-more-files" target="act-bff-fin" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1027" y="468"/>
+          <mxPoint x="355" y="468"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="u17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-bff-fin" target="act-api-fin" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-api-fin" target="act-db-ready" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-db-ready" target="act-r2-route" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u19-end" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-r2-route" target="final-pub-ring" parent="lane-r2">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u20-init" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="init-edge" target="act-edge-req" parent="lane-browser">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-edge-req" target="act-edge-lookup" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-edge-lookup" target="dec-route" parent="lane-api">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u23a" value="[missing]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="dec-route" target="act-route-404" parent="lane-api">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u23a-end" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-route-404" target="final-r404-ring" parent="lane-api">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u23b" value="[archived]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="dec-route" target="act-410" parent="lane-api">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u24" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-410" target="final-410-ring" parent="lane-api">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u25" value="[active]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="dec-route" target="act-r2-resolve" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="720" y="656"/>
+          <mxPoint x="720" y="605"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="u25-dec" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-r2-resolve" target="dec-obj" parent="lane-r2">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u25-ok" value="[found]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="dec-obj" target="act-r2-read" parent="lane-r2">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u25-404" value="[not found &amp;amp; !spa]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="dec-obj" target="act-obj-404" parent="lane-r2">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u25-404-end" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-obj-404" target="final-o404-ring" parent="lane-r2">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="u26" value="Stream Asset" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" source="act-r2-read" target="act-render" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="977" y="776"/>
+          <mxPoint x="165" y="776"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="u27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-render" target="final-ok-ring" parent="lane-browser">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

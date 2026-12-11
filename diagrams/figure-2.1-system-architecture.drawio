@@ -1,0 +1,178 @@
+<mxGraphModel adaptiveColors="auto" dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="title" value="&lt;b&gt;Figure 2.1: DeployMe System Architecture&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Times New Roman;fontSize=15;fontColor=#1A1A1A;" vertex="1" parent="1">
+      <mxGeometry x="30" y="10" width="1110" height="28" as="geometry"/>
+    </mxCell>
+    <mxCell id="client-user" value="&lt;b&gt;User Browser&lt;/b&gt;&lt;br&gt;deployme.in" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11.5;" vertex="1" parent="1">
+      <mxGeometry x="80" y="44" width="190" height="48" as="geometry"/>
+    </mxCell>
+    <mxCell id="client-admin" value="&lt;b&gt;Admin Browser&lt;/b&gt;&lt;br&gt;admin.deployme.in" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11.5;" vertex="1" parent="1">
+      <mxGeometry x="330" y="44" width="190" height="48" as="geometry"/>
+    </mxCell>
+    <mxCell id="client-visitor" value="&lt;b&gt;Edge Visitor Browser&lt;/b&gt;&lt;br&gt;&amp;lt;subdomain&amp;gt;.deployme.in" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11.5;" vertex="1" parent="1">
+      <mxGeometry x="605" y="44" width="215" height="48" as="geometry"/>
+    </mxCell>
+    <mxCell id="reverse-proxy" value="&lt;b&gt;Reverse Proxy &amp;amp; TLS Termination&lt;/b&gt; &amp;middot; HTTPS Host-Based Routing (deployme.in, admin.*, *.)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="80" y="114" width="740" height="34" as="geometry"/>
+    </mxCell>
+    <mxCell id="boundary" value="&lt;b&gt;DeployMe Platform (System Boundary)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingTop=8;fillColor=#FAFAFA;strokeColor=#333333;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="35" y="166" width="820" height="610" as="geometry"/>
+    </mxCell>
+    <mxCell id="nextjs-app" value="&lt;b&gt;Next.js 16 Frontend &amp;amp; BFF&lt;/b&gt;&lt;br&gt;App Router, proxy.ts Host Routing, /api/* Proxy &amp;middot; Port 3001" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.75;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="80" y="196" width="440" height="62" as="geometry"/>
+    </mxCell>
+    <mxCell id="express-api" value="&lt;b&gt;Express 5 Authoritative API &amp;amp; Edge Static Proxy&lt;/b&gt;&lt;br&gt;Auth, Teams, Projects, Uploads, Admin, Webhooks, SSE, Edge Delivery &amp;middot; Port 3000" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0F0F0;strokeColor=#1A1A1A;strokeWidth=1.75;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="80" y="298" width="740" height="74" as="geometry"/>
+    </mxCell>
+    <mxCell id="postgres" value="&lt;b&gt;PostgreSQL&lt;/b&gt;&lt;br&gt;Prisma 7 (26 Models) &amp;amp;&lt;br&gt;LISTEN/NOTIFY" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#EBEBEB;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11.5;" vertex="1" parent="1">
+      <mxGeometry x="75" y="428" width="210" height="86" as="geometry"/>
+    </mxCell>
+    <mxCell id="redis" value="&lt;b&gt;Redis 7&lt;/b&gt;&lt;br&gt;BullMQ Queue, Rate Limits &amp;amp;&lt;br&gt;Worker Heartbeats" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#EBEBEB;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11.5;" vertex="1" parent="1">
+      <mxGeometry x="345" y="428" width="215" height="86" as="geometry"/>
+    </mxCell>
+    <mxCell id="docker-sandbox" value="&lt;b&gt;Docker Build Sandbox&lt;/b&gt;&lt;br&gt;UID 1000, --network=none&lt;br&gt;2 GB RAM, 1 CPU, 256 PIDs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="615" y="434" width="205" height="74" as="geometry"/>
+    </mxCell>
+    <mxCell id="outbox-dispatcher" value="&lt;b&gt;Outbox Dispatcher&lt;/b&gt;&lt;br&gt;2,000 ms Poll, Recovery &amp;amp; Cleanup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11.5;" vertex="1" parent="1">
+      <mxGeometry x="70" y="606" width="230" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="deployment-worker" value="&lt;b&gt;BullMQ Deployment Worker&lt;/b&gt;&lt;br&gt;Repo Snapshot, Offline Cache, Logs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11.5;" vertex="1" parent="1">
+      <mxGeometry x="385" y="606" width="250" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="ext-google" value="&lt;b&gt;Google Identity&lt;/b&gt;&lt;br&gt;OAuth 2.0 SSO" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11.5;" vertex="1" parent="1">
+      <mxGeometry x="965" y="160" width="175" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="ext-resend" value="&lt;b&gt;Email Service (Resend)&lt;/b&gt;&lt;br&gt;OTP &amp;amp; Team Invitations" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11.5;" vertex="1" parent="1">
+      <mxGeometry x="965" y="252" width="175" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="ext-github" value="&lt;b&gt;GitHub Platform&lt;/b&gt;&lt;br&gt;OAuth, App API &amp;amp; Webhooks" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11.5;" vertex="1" parent="1">
+      <mxGeometry x="965" y="346" width="175" height="68" as="geometry"/>
+    </mxCell>
+    <mxCell id="ext-r2" value="&lt;b&gt;Cloudflare R2&lt;/b&gt;&lt;br&gt;Immutable Artifacts &amp;amp;&lt;br&gt;_routes JSON" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#EBEBEB;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11.5;" vertex="1" parent="1">
+      <mxGeometry x="965" y="510" width="175" height="90" as="geometry"/>
+    </mxCell>
+    <mxCell id="legend-box" value="&lt;b&gt;Legend&lt;/b&gt;&lt;br&gt;&amp;mdash;&amp;rarr; Synchronous Call / Query&lt;br&gt;- - &amp;rarr; Async Queue / Poll / Cleanup" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#666666;strokeWidth=1;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10.5;" vertex="1" parent="1">
+      <mxGeometry x="955" y="724" width="185" height="64" as="geometry"/>
+    </mxCell>
+    <mxCell id="e1" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;endFill=1;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10.5;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.13;entryY=0;entryDx=0;entryDy=0;" edge="1" source="client-user" target="reverse-proxy" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e2" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;endFill=1;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10.5;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.47;entryY=0;entryDx=0;entryDy=0;" edge="1" source="client-admin" target="reverse-proxy" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e3" value="HTTPS (Wildcard)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;endFill=1;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10.5;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.85;entryY=0;entryDx=0;entryDy=0;" edge="1" source="client-visitor" target="reverse-proxy" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e3a" value="App / Admin HTTP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;endFill=1;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10.5;labelBackgroundColor=#FFFFFF;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="reverse-proxy" target="nextjs-app" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e3b" value="Edge Static HTTP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;endFill=1;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10.5;labelBackgroundColor=#FFFFFF;exitX=0.85;exitY=1;exitDx=0;exitDy=0;entryX=0.85;entryY=0;entryDx=0;entryDy=0;" edge="1" source="reverse-proxy" target="express-api" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e4" value="HTTP/JSON (BFF) &amp;amp; SSE" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;endFill=1;startArrow=classic;startFill=1;strokeColor=#1A1A1A;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10.5;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.30;entryY=0;entryDx=0;entryDy=0;" edge="1" source="nextjs-app" target="express-api" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e5" value="Prisma SQL / NOTIFY" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;endFill=1;startArrow=classic;startFill=1;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10.5;labelBackgroundColor=#FFFFFF;exitX=0.14;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="express-api" target="postgres" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e6" value="ioredis / Rate Limits" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;endFill=1;startArrow=classic;startFill=1;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10.5;labelBackgroundColor=#FFFFFF;exitX=0.50;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="express-api" target="redis" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e7" value="Poll Outbox" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;endArrow=classic;endFill=1;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10.5;labelBackgroundColor=#FFFFFF;exitX=0.30;exitY=0;exitDx=0;exitDy=0;entryX=0.30;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="outbox-dispatcher" target="postgres" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e8" value="Enqueue Jobs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;endArrow=classic;endFill=1;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10.5;labelBackgroundColor=#FFFFFF;exitX=0.88;exitY=0;exitDx=0;exitDy=0;entryX=0.28;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="outbox-dispatcher" target="redis" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="272" y="576"/>
+          <mxPoint x="405" y="576"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e9" value="Dequeue / Heartbeat" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;endArrow=classic;endFill=1;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10.5;labelBackgroundColor=#FFFFFF;exitX=0.72;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.46;entryY=0;entryDx=0;entryDy=0;" edge="1" source="redis" target="deployment-worker" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e9b" value="Prisma SQL (Status / Logs / Metrics)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;endFill=1;startArrow=classic;startFill=1;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.14;exitY=0;exitDx=0;exitDy=0;entryX=0.72;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="deployment-worker" target="postgres" parent="1">
+      <mxGeometry x="-0.15" relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="420" y="550"/>
+          <mxPoint x="226" y="550"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e10" value="Dockerode Build" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;endFill=1;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10.5;labelBackgroundColor=#FFFFFF;exitX=0.82;exitY=0;exitDx=0;exitDy=0;entryX=0.40;entryY=1;entryDx=0;entryDy=0;" edge="1" source="deployment-worker" target="docker-sandbox" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="590" y="566"/>
+          <mxPoint x="697" y="566"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e10b" value="Container Cleanup" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;endArrow=classic;endFill=1;strokeColor=#666666;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.65;exitY=1;exitDx=0;exitDy=0;entryX=0.72;entryY=1;entryDx=0;entryDy=0;" edge="1" source="outbox-dispatcher" target="docker-sandbox" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="220" y="706"/>
+          <mxPoint x="763" y="706"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e11" value="OAuth 2.0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;endFill=1;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10.5;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.15;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="express-api" target="ext-google" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="868" y="309"/>
+          <mxPoint x="868" y="189"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e12" value="Resend API" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;endFill=1;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10.5;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.38;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="express-api" target="ext-resend" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="895" y="326"/>
+          <mxPoint x="895" y="281"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e13" value="App API / Webhooks" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;endArrow=classic;endFill=1;startArrow=classic;startFill=1;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10.5;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.62;exitDx=0;exitDy=0;entryX=0;entryY=0.38;entryDx=0;entryDy=0;" edge="1" source="express-api" target="ext-github" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="910" y="344"/>
+          <mxPoint x="910" y="372"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e14" value="S3 Stream / Uploads" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;endFill=1;startArrow=classic;startFill=1;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10.5;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.88;exitDx=0;exitDy=0;entryX=0;entryY=0.32;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="express-api" target="ext-r2" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="875" y="363"/>
+          <mxPoint x="875" y="539"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e15" value="Publish Artifacts" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;endFill=1;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10.5;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.72;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="deployment-worker" target="ext-r2" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="905" y="631"/>
+          <mxPoint x="905" y="575"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e15b" value="Octokit Tarball" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;endFill=1;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10.5;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.78;exitDx=0;exitDy=0;entryX=1;entryY=0.72;entryDx=0;entryDy=0;" edge="1" source="ext-github" target="deployment-worker" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="932" y="399"/>
+          <mxPoint x="932" y="658"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e16" value="Route &amp;amp; Artifact Cleanup" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;endArrow=classic;endFill=1;strokeColor=#666666;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="outbox-dispatcher" target="ext-r2" parent="1">
+      <mxGeometry x="0.35" relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="151" y="718"/>
+          <mxPoint x="1052" y="718"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel>

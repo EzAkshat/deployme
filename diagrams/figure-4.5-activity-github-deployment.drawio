@@ -1,0 +1,294 @@
+<mxGraphModel adaptiveColors="auto" dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="title" value="&lt;b&gt;Figure 4.5: Deployment Workflow Activity Diagram — GitHub Import, Transactional Outbox, and Isolated Docker Build&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Times New Roman;fontSize=13;fontColor=#1A1A1A;" vertex="1" parent="1">
+      <mxGeometry x="20" y="10" width="1130" height="28" as="geometry"/>
+    </mxCell>
+    <mxCell id="lane-trigger" value="&lt;b&gt;User / GitHub Webhook&lt;/b&gt;" style="swimlane;html=1;startSize=30;horizontal=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="25" y="45" width="200" height="755" as="geometry"/>
+    </mxCell>
+    <mxCell id="init" value="" style="ellipse;fillColor=#1A1A1A;strokeColor=#1A1A1A;" vertex="1" parent="lane-trigger">
+      <mxGeometry x="89" y="38" width="22" height="22" as="geometry"/>
+    </mxCell>
+    <mxCell id="dec-trig" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-trigger">
+      <mxGeometry x="80" y="76" width="40" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-manual" value="Import Repo / Trigger Redeploy" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-trigger">
+      <mxGeometry x="20" y="140" width="160" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-webhook" value="Push Event to /webhooks/github" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-trigger">
+      <mxGeometry x="20" y="210" width="160" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-view-sse" value="Observe Live Logs &amp;amp; Status" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-trigger">
+      <mxGeometry x="20" y="650" width="155" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-ok-ring" value="" style="ellipse;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-trigger">
+      <mxGeometry x="85" y="710" width="26" height="26" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-ok-dot" value="" style="ellipse;fillColor=#1A1A1A;strokeColor=#1A1A1A;" vertex="1" parent="lane-trigger">
+      <mxGeometry x="91" y="716" width="14" height="14" as="geometry"/>
+    </mxCell>
+    <mxCell id="lane-api" value="&lt;b&gt;Express API&lt;/b&gt;" style="swimlane;html=1;startSize=30;horizontal=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="225" y="45" width="215" height="755" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-api-auth" value="Check RBAC &amp;amp; Idempotency-Key" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-api">
+      <mxGeometry x="22" y="140" width="170" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-api-hmac" value="Verify HMAC-SHA256 &amp;amp; deliveryId" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-api">
+      <mxGeometry x="20" y="210" width="174" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="dec-hmac" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-api">
+      <mxGeometry x="87" y="268" width="40" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-hmac-err" value="Reject 401 / Ignore Duplicate" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#EBEBEB;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-api">
+      <mxGeometry x="15" y="332" width="150" height="34" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-hmac-ring" value="" style="ellipse;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-api">
+      <mxGeometry x="176" y="337" width="24" height="24" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-hmac-dot" value="" style="ellipse;fillColor=#1A1A1A;strokeColor=#1A1A1A;" vertex="1" parent="lane-api">
+      <mxGeometry x="182" y="343" width="12" height="12" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-quota-err" value="Return 429 Quota Exceeded" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#EBEBEB;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-api">
+      <mxGeometry x="15" y="420" width="155" height="34" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-quota-ring" value="" style="ellipse;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-api">
+      <mxGeometry x="178" y="425" width="24" height="24" as="geometry"/>
+    </mxCell>
+    <mxCell id="final-quota-dot" value="" style="ellipse;fillColor=#1A1A1A;strokeColor=#1A1A1A;" vertex="1" parent="lane-api">
+      <mxGeometry x="184" y="431" width="12" height="12" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-202" value="Return 202 Accepted (PENDING)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-api">
+      <mxGeometry x="25" y="505" width="168" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="flow-final-202" value="" style="shape=mxgraph.flowchart.summing_function;rotation=45;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-api">
+      <mxGeometry x="98" y="565" width="22" height="22" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-sse-stream" value="Broadcast SSE Activity Stream" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-api">
+      <mxGeometry x="28" y="650" width="158" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="lane-db" value="&lt;b&gt;PostgreSQL&lt;/b&gt;" style="swimlane;html=1;startSize=30;horizontal=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="440" y="45" width="225" height="755" as="geometry"/>
+    </mxCell>
+    <mxCell id="merge-req" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-db">
+      <mxGeometry x="94" y="142" width="36" height="36" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-quota-lock" value="Lock DeploymentQuotaLock (Max 5)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-db">
+      <mxGeometry x="20" y="210" width="185" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="dec-quota" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-db">
+      <mxGeometry x="92" y="270" width="40" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-tx-insert" value="TX: Insert Deployment (PENDING)&lt;br&gt;+ DeploymentOutbox" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-db">
+      <mxGeometry x="22" y="344" width="182" height="44" as="geometry"/>
+    </mxCell>
+    <mxCell id="fork-tx" value="" style="rounded=0;fillColor=#1A1A1A;strokeColor=#1A1A1A;" vertex="1" parent="lane-db">
+      <mxGeometry x="68" y="414" width="90" height="6" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-db-fail" value="Mark FAILED &amp;amp; NOTIFY SSE" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#EBEBEB;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-db">
+      <mxGeometry x="28" y="565" width="170" height="36" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-db-ready" value="Mark READY + Metrics + NOTIFY" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-db">
+      <mxGeometry x="28" y="650" width="170" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="merge-sse" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-db">
+      <mxGeometry x="8" y="616" width="32" height="32" as="geometry"/>
+    </mxCell>
+    <mxCell id="lane-outbox" value="&lt;b&gt;Outbox Dispatcher &amp;amp; Redis&lt;/b&gt;" style="swimlane;html=1;startSize=30;horizontal=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="665" y="45" width="230" height="755" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-poll" value="Poll Outbox (2,000 ms)&lt;br&gt;FOR UPDATE SKIP LOCKED" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-outbox">
+      <mxGeometry x="30" y="210" width="170" height="44" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-enqueue" value="Enqueue Job to BullMQ&lt;br&gt;(deployments Queue)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-outbox">
+      <mxGeometry x="30" y="285" width="170" height="44" as="geometry"/>
+    </mxCell>
+    <mxCell id="fork-enqueue" value="" style="rounded=0;fillColor=#1A1A1A;strokeColor=#1A1A1A;" vertex="1" parent="lane-outbox">
+      <mxGeometry x="70" y="352" width="90" height="6" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-mark-outbox" value="Mark Outbox Event Processed" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-outbox">
+      <mxGeometry x="30" y="384" width="170" height="36" as="geometry"/>
+    </mxCell>
+    <mxCell id="flow-final-outbox" value="" style="shape=mxgraph.flowchart.summing_function;rotation=45;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-outbox">
+      <mxGeometry x="104" y="442" width="22" height="22" as="geometry"/>
+    </mxCell>
+    <mxCell id="lane-worker" value="&lt;b&gt;Deployment Worker, Docker &amp;amp; R2&lt;/b&gt;" style="swimlane;html=1;startSize=30;horizontal=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="895" y="45" width="245" height="755" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-claim" value="Dequeue Job &amp;amp; Claim&lt;br&gt;processingToken (BUILDING)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-worker">
+      <mxGeometry x="30" y="140" width="188" height="44" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-tarballs" value="Download Repo (Octokit) &amp;amp;&lt;br&gt;Prepare Offline Tarballs" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-worker">
+      <mxGeometry x="30" y="215" width="188" height="44" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-docker" value="Run Isolated Docker Build&lt;br&gt;(--network=none, UID 1000,&lt;br&gt;2 GB RAM, 1 CPU, 256 PIDs)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-worker">
+      <mxGeometry x="25" y="290" width="198" height="56" as="geometry"/>
+    </mxCell>
+    <mxCell id="dec-build" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;" vertex="1" parent="lane-worker">
+      <mxGeometry x="104" y="378" width="40" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-build-fail" value="Record Failure &amp;amp; Cleanup" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#EBEBEB;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-worker">
+      <mxGeometry x="30" y="452" width="185" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="act-r2-pub" value="Upload Artifacts &amp;amp; _routes JSON&lt;br&gt;to Cloudflare R2" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="lane-worker">
+      <mxGeometry x="25" y="545" width="198" height="44" as="geometry"/>
+    </mxCell>
+    <mxCell id="f1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="init" target="dec-trig" parent="lane-trigger">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f2" value="[Import / Redeploy]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="dec-trig" target="act-manual" parent="lane-trigger">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f3" value="[GitHub Push]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="dec-trig" target="act-webhook" parent="lane-trigger">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="10" y="96"/>
+          <mxPoint x="10" y="230"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="f4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-manual" target="act-api-auth" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-webhook" target="act-api-hmac" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-api-hmac" target="dec-hmac" parent="lane-api">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f7" value="[invalid / dup]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="dec-hmac" target="act-hmac-err" parent="lane-api">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-hmac-err" target="final-hmac-ring" parent="lane-api">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-api-auth" target="merge-req" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f10" value="[valid]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="dec-hmac" target="merge-req" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="430" y="333"/>
+          <mxPoint x="430" y="160"/>
+          <mxPoint x="552" y="160"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="f11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="merge-req" target="act-quota-lock" parent="lane-db">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-quota-lock" target="dec-quota" parent="lane-db">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f13" value="[active &amp;gt;= 5]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="dec-quota" target="act-quota-err" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="458" y="335"/>
+          <mxPoint x="458" y="444"/>
+          <mxPoint x="317" y="444"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="f14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-quota-err" target="final-quota-ring" parent="lane-api">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f15" value="[active &amp;lt; 5]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="dec-quota" target="act-tx-insert" parent="lane-db">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f-tx-fork" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-tx-insert" target="fork-tx" parent="lane-db">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="fork-tx" target="act-202" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="530" y="569"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="f16-end" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-202" target="flow-final-202" parent="lane-api">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f17" value="Outbox" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="fork-tx" target="act-poll" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="576" y="492"/>
+          <mxPoint x="674" y="492"/>
+          <mxPoint x="674" y="277"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="f18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-poll" target="act-enqueue" parent="lane-outbox">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f-enq-fork" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-enqueue" target="fork-enqueue" parent="lane-outbox">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;exitX=0.25;exitY=1;exitDx=0;exitDy=0;" edge="1" source="fork-enqueue" target="act-mark-outbox" parent="lane-outbox">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f19-end" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-mark-outbox" target="flow-final-outbox" parent="lane-outbox">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f20" value="BullMQ" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="fork-enqueue" target="act-claim" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="807" y="415"/>
+          <mxPoint x="892" y="415"/>
+          <mxPoint x="892" y="207"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="f21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-claim" target="act-tarballs" parent="lane-worker">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-tarballs" target="act-docker" parent="lane-worker">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-docker" target="dec-build" parent="lane-worker">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f24" value="[failed / timeout]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="dec-build" target="act-build-fail" parent="lane-worker">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f25" value="[succeeded]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="dec-build" target="act-r2-pub" parent="lane-worker">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="235" y="398"/>
+          <mxPoint x="235" y="567"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="f26" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="act-build-fail" target="act-db-fail" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="880" y="516"/>
+          <mxPoint x="880" y="628"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="f27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="act-r2-pub" target="act-db-ready" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="892" y="612"/>
+          <mxPoint x="892" y="715"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="f28" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" source="act-db-ready" target="merge-sse" parent="lane-db">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f29" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="act-db-fail" target="merge-sse" parent="lane-db">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f-merge-sse" value="NOTIFY" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="merge-sse" target="act-sse-stream" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f30" value="SSE" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="act-sse-stream" target="act-view-sse" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f31" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="act-view-sse" target="final-ok-ring" parent="lane-trigger">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

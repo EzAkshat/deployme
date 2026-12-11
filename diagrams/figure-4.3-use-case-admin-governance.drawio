@@ -1,0 +1,126 @@
+<mxGraphModel adaptiveColors="auto" dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="title" value="&lt;b&gt;Figure 4.3: DeployMe Use Case Diagram — Multi-Tenant Platform Administration and Governance Portal&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Times New Roman;fontSize=13;fontColor=#1A1A1A;" vertex="1" parent="1">
+      <mxGeometry x="30" y="15" width="1110" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="boundary" value="&lt;b&gt;DeployMe Platform — Admin Portal (admin.deployme.in / admin.localhost)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=top;spacingTop=8;fillColor=#FAFAFA;strokeColor=#1A1A1A;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="235" y="55" width="695" height="725" as="geometry"/>
+    </mxCell>
+    <mxCell id="actor-auth" value="&lt;b&gt;Authenticated&lt;br&gt;User&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="85" y="75" width="40" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="actor-site-admin" value="&lt;b&gt;Site Administrator&lt;br&gt;(SITE_ADMIN)&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="85" y="290" width="40" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="actor-super-admin" value="&lt;b&gt;Super Administrator&lt;br&gt;(SUPER_ADMIN)&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="85" y="610" width="40" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="actor-resend" value="&amp;lt;&amp;lt;External System&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Email Service&lt;br&gt;(Resend)&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F0F0F0;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="1025" y="65" width="40" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="actor-google" value="&amp;lt;&amp;lt;External System&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Google Identity&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F0F0F0;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="1025" y="205" width="40" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="actor-github" value="&amp;lt;&amp;lt;External System&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;GitHub Platform&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F0F0F0;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="1025" y="340" width="40" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-admin-otp" value="Sign In to Admin Portal&lt;br&gt;(Email OTP / Social OAuth 2.0)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="265" y="90" width="230" height="48" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-overview" value="View Admin Overview &amp;amp; Metrics" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="360" y="152" width="215" height="46" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-health" value="Inspect Dependency Health &amp;amp; Readiness" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="395" y="210" width="235" height="46" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-logs" value="View Multi-Process System Logs" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="395" y="268" width="220" height="46" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-teams" value="Browse Teams &amp;amp; Team Details" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="395" y="326" width="210" height="46" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-users" value="Browse Users &amp;amp; User Details" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="395" y="384" width="210" height="46" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-suspend" value="Suspend / Restore User Account" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="695" y="384" width="210" height="46" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-projects" value="Browse Cross-Tenant Projects" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="360" y="444" width="215" height="46" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-archive" value="Force-Archive / Restore Project" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="300" y="504" width="215" height="46" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-cancel" value="Terminate Stuck Deployment" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="695" y="474" width="210" height="46" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-roles" value="Manage Platform Admin Roles" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="340" y="605" width="215" height="48" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-audit" value="Inspect Immutable Audit Trail" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="340" y="675" width="215" height="48" as="geometry"/>
+    </mxCell>
+    <mxCell id="g1" value="" style="endArrow=block;endFill=0;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;" edge="1" source="actor-site-admin" target="actor-auth" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="g2" value="" style="endArrow=block;endFill=0;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;" edge="1" source="actor-super-admin" target="actor-site-admin" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a1" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-site-admin" target="uc-admin-otp" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a2" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-site-admin" target="uc-overview" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a3" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-site-admin" target="uc-health" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a4" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-site-admin" target="uc-logs" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a5" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-site-admin" target="uc-teams" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a6" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-site-admin" target="uc-users" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a7" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-site-admin" target="uc-projects" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a8" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-site-admin" target="uc-archive" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a9" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-super-admin" target="uc-roles" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a10" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-super-admin" target="uc-audit" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ext-res" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="uc-admin-otp" target="actor-resend" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ext-gg" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" source="uc-admin-otp" target="actor-google" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="890" y="138"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ext-gh" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;exitX=0.95;exitY=0.75;exitDx=0;exitDy=0;" edge="1" source="uc-admin-otp" target="actor-github" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="870" y="155"/>
+          <mxPoint x="870" y="345"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ex1" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;&lt;br&gt;[account violation]" style="dashed=1;endArrow=open;endFill=0;html=1;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="uc-suspend" target="uc-users" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ex2" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;&lt;br&gt;[deployment stuck]" style="dashed=1;endArrow=open;endFill=0;html=1;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="uc-cancel" target="uc-projects" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

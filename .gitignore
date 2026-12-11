@@ -1,0 +1,54 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Production builds
+dist
+.next
+out
+build
+
+# Environment files
+.env
+.env*.local
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+
+# Diagram backups, alternate versions, and scratch files
+diagrams/backup/
+diagrams/v2/
+diagrams/deployme-architecture-test.drawio
+
+# Academic report binaries (retain Markdown documentation)
+project-report/**/*.docx
+project-report/**/*.pdf
+project-report/**/*.pptx
+project-report/backup/
+
+# Redundant legacy root-level use-case PNG exports
+/DeployMe-UseCase-test.png
+/DeployMe-UseCase-ProjectDeployment.png
+/DeployMe-UseCase-TeamAdmin.png
+/DeployMe-UseCase.png
+
+# Local AI agent configuration
+/.agents/
+/AGENTS.md
+/app/AGENTS.md
+
+# Excluded project reports
+/SEO_REPORT.md
+/report.md

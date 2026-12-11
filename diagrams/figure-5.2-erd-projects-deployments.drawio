@@ -1,0 +1,206 @@
+<mxGraphModel adaptiveColors="auto" dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="title" value="&lt;b&gt;Figure 5.2: Detailed Entity Relationship Diagram — Projects, Deployments, Uploads, Outbox, and GitHub (Crow&apos;s Foot)&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Times New Roman;fontSize=12.5;fontColor=#1A1A1A;" vertex="1" parent="1">
+      <mxGeometry x="20" y="8" width="1130" height="24" as="geometry"/>
+    </mxCell>
+    <mxCell id="ref-user" value="&lt;b&gt;User&lt;/b&gt; &lt;i&gt;(Fig. 5.3 Ref)&lt;/i&gt;" style="swimlane;html=1;startSize=24;fillColor=#F0F0F0;strokeColor=#666666;strokeWidth=1.25;dashed=1;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="25" y="56" width="180" height="52" as="geometry"/>
+    </mxCell>
+    <mxCell id="ref-user-f" value="PK  id : Int" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Times New Roman;fontSize=10;" vertex="1" parent="ref-user">
+      <mxGeometry y="24" width="180" height="26" as="geometry"/>
+    </mxCell>
+    <mxCell id="ref-team" value="&lt;b&gt;Team&lt;/b&gt; &lt;i&gt;(Fig. 5.3 Ref)&lt;/i&gt;" style="swimlane;html=1;startSize=24;fillColor=#F0F0F0;strokeColor=#666666;strokeWidth=1.25;dashed=1;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="25" y="126" width="180" height="52" as="geometry"/>
+    </mxCell>
+    <mxCell id="ref-team-f" value="PK  id : String (CUID)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Times New Roman;fontSize=10;" vertex="1" parent="ref-team">
+      <mxGeometry y="24" width="180" height="26" as="geometry"/>
+    </mxCell>
+    <mxCell id="ent-gh-inst" value="&lt;b&gt;GitHubAppInstallation&lt;/b&gt;" style="swimlane;html=1;startSize=24;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="25" y="235" width="205" height="106" as="geometry"/>
+    </mxCell>
+    <mxCell id="ent-gh-inst-f" value="PK  id : String (CUID)&lt;br&gt;UK  installationId : BigInt&lt;br&gt;      accountLogin : String&lt;br&gt;      accountType : String&lt;br&gt;      createdAt, updatedAt : DateTime" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontFamily=Times New Roman;fontSize=10;" vertex="1" parent="ent-gh-inst">
+      <mxGeometry y="24" width="205" height="82" as="geometry"/>
+    </mxCell>
+    <mxCell id="ent-git-repo" value="&lt;b&gt;GitRepository&lt;/b&gt;" style="swimlane;html=1;startSize=24;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="25" y="385" width="215" height="145" as="geometry"/>
+    </mxCell>
+    <mxCell id="ent-git-repo-f" value="PK  id : String (CUID)&lt;br&gt;FK,UK projectId : String&lt;br&gt;FK  installationRecordId : String&lt;br&gt;UK  providerRepositoryId : BigInt&lt;br&gt;      owner : String&lt;br&gt;      name : String&lt;br&gt;      defaultBranch, productionBranch" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontFamily=Times New Roman;fontSize=10;" vertex="1" parent="ent-git-repo">
+      <mxGeometry y="24" width="215" height="121" as="geometry"/>
+    </mxCell>
+    <mxCell id="ent-webhook" value="&lt;b&gt;GitHubWebhookDelivery&lt;/b&gt;" style="swimlane;html=1;startSize=24;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="25" y="575" width="215" height="125" as="geometry"/>
+    </mxCell>
+    <mxCell id="ent-webhook-f" value="PK  id : String (CUID)&lt;br&gt;UK  deliveryId : String&lt;br&gt;      event : String&lt;br&gt;      status : String&lt;br&gt;      receivedAt : DateTime&lt;br&gt;      processedAt : DateTime?" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontFamily=Times New Roman;fontSize=10;" vertex="1" parent="ent-webhook">
+      <mxGeometry y="24" width="215" height="101" as="geometry"/>
+    </mxCell>
+    <mxCell id="ent-project" value="&lt;b&gt;Project&lt;/b&gt;" style="swimlane;html=1;startSize=24;fillColor=#EBEBEB;strokeColor=#1A1A1A;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="285" y="56" width="240" height="202" as="geometry"/>
+    </mxCell>
+    <mxCell id="ent-project-f" value="PK  id : String (CUID)&lt;br&gt;FK  teamId : String? (UK w/ slug)&lt;br&gt;FK  ownerUserId : Int? (UK w/ slug)&lt;br&gt;      name, slug : String&lt;br&gt;UK  subdomain : String?&lt;br&gt;      source : ProjectSource&lt;br&gt;      rootDirectory, installCommand&lt;br&gt;      buildCommand, outputDirectory&lt;br&gt;      spaFallback : Boolean&lt;br&gt;      publicBuildVariables : Json&lt;br&gt;      archivedAt : DateTime?" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontFamily=Times New Roman;fontSize=10;" vertex="1" parent="ent-project">
+      <mxGeometry y="24" width="240" height="178" as="geometry"/>
+    </mxCell>
+    <mxCell id="ent-secret" value="&lt;b&gt;ProjectSecret&lt;/b&gt;" style="swimlane;html=1;startSize=24;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="290" y="290" width="225" height="105" as="geometry"/>
+    </mxCell>
+    <mxCell id="ent-secret-f" value="PK  id : String (CUID)&lt;br&gt;FK  projectId : String&lt;br&gt;      name : String (UK w/ projectId)&lt;br&gt;      valueCiphertext : String&lt;br&gt;      createdAt, updatedAt : DateTime" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontFamily=Times New Roman;fontSize=10;" vertex="1" parent="ent-secret">
+      <mxGeometry y="24" width="225" height="81" as="geometry"/>
+    </mxCell>
+    <mxCell id="ent-arch" value="&lt;b&gt;ProjectArchiveOutbox&lt;/b&gt;" style="swimlane;html=1;startSize=24;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="290" y="425" width="225" height="115" as="geometry"/>
+    </mxCell>
+    <mxCell id="ent-arch-f" value="PK  id : String (CUID)&lt;br&gt;FK,UK projectId : String&lt;br&gt;      processedAt, claimedAt : DateTime?&lt;br&gt;      claimToken : String?&lt;br&gt;      attempts : Int&lt;br&gt;      nextAttemptAt : DateTime" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontFamily=Times New Roman;fontSize=10;" vertex="1" parent="ent-arch">
+      <mxGeometry y="24" width="225" height="91" as="geometry"/>
+    </mxCell>
+    <mxCell id="ent-import" value="&lt;b&gt;ProjectImportRequest&lt;/b&gt;" style="swimlane;html=1;startSize=24;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="290" y="575" width="225" height="130" as="geometry"/>
+    </mxCell>
+    <mxCell id="ent-import-f" value="PK  id : String (CUID)&lt;br&gt;FK  userId : Int&lt;br&gt;      idempotencyKey (UK w/ userId)&lt;br&gt;      requestHash : String&lt;br&gt;FK,UK projectId : String&lt;br&gt;FK,UK deploymentId : String&lt;br&gt;      createdAt : DateTime" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontFamily=Times New Roman;fontSize=10;" vertex="1" parent="ent-import">
+      <mxGeometry y="24" width="225" height="106" as="geometry"/>
+    </mxCell>
+    <mxCell id="ent-deploy" value="&lt;b&gt;Deployment&lt;/b&gt;" style="swimlane;html=1;startSize=24;fillColor=#EBEBEB;strokeColor=#1A1A1A;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="600" y="56" width="245" height="190" as="geometry"/>
+    </mxCell>
+    <mxCell id="ent-deploy-f" value="PK  id : String (CUID)&lt;br&gt;FK  projectId : String&lt;br&gt;      commitSha : String?&lt;br&gt;      source : DeploymentSource&lt;br&gt;      status : DeploymentStatus&lt;br&gt;      processingToken : String?&lt;br&gt;      artifactBucket, artifactPrefix?&lt;br&gt;      publishedAt : DateTime?&lt;br&gt;      logText, logBytes, logTruncated&lt;br&gt;      buildStartedAt, buildFinishedAt?" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontFamily=Times New Roman;fontSize=10;" vertex="1" parent="ent-deploy">
+      <mxGeometry y="24" width="245" height="166" as="geometry"/>
+    </mxCell>
+    <mxCell id="ent-upload" value="&lt;b&gt;UploadSession&lt;/b&gt;" style="swimlane;html=1;startSize=24;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="600" y="285" width="245" height="160" as="geometry"/>
+    </mxCell>
+    <mxCell id="ent-upload-f" value="PK  id : String (CUID)&lt;br&gt;FK  projectId : String&lt;br&gt;FK,UK deploymentId : String&lt;br&gt;FK  userId : Int&lt;br&gt;UK  processingToken : String&lt;br&gt;      status : UploadSessionStatus&lt;br&gt;      expectedFiles, uploadedFiles : Int&lt;br&gt;      expectedBytes, uploadedBytes : BigInt&lt;br&gt;      expiresAt, completedAt? : DateTime" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontFamily=Times New Roman;fontSize=10;" vertex="1" parent="ent-upload">
+      <mxGeometry y="24" width="245" height="136" as="geometry"/>
+    </mxCell>
+    <mxCell id="ent-art" value="&lt;b&gt;ArtifactUploadAttempt&lt;/b&gt;" style="swimlane;html=1;startSize=24;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="600" y="480" width="245" height="135" as="geometry"/>
+    </mxCell>
+    <mxCell id="ent-art-f" value="PK  id : String (CUID)&lt;br&gt;      deploymentId : String (Ref)&lt;br&gt;      projectId : String (Ref)&lt;br&gt;      processingToken : String&lt;br&gt;      artifactBucket, artifactPrefix&lt;br&gt;      status : ArtifactUploadAttemptStatus&lt;br&gt;      claimToken?, cleanupAfter?" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontFamily=Times New Roman;fontSize=10;" vertex="1" parent="ent-art">
+      <mxGeometry y="24" width="245" height="111" as="geometry"/>
+    </mxCell>
+    <mxCell id="ent-quota" value="&lt;b&gt;DeploymentQuotaLock&lt;/b&gt;" style="swimlane;html=1;startSize=24;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="600" y="645" width="225" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="ent-quota-f" value="PK  scopeKey : String (VarChar 160)&lt;br&gt;      revision : BigInt" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontFamily=Times New Roman;fontSize=10;" vertex="1" parent="ent-quota">
+      <mxGeometry y="24" width="225" height="48" as="geometry"/>
+    </mxCell>
+    <mxCell id="ent-res" value="&lt;b&gt;DeploymentResourceUsage&lt;/b&gt;" style="swimlane;html=1;startSize=24;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="895" y="56" width="245" height="150" as="geometry"/>
+    </mxCell>
+    <mxCell id="ent-res-f" value="PK  id : String (CUID)&lt;br&gt;FK  deploymentId : String&lt;br&gt;UK  processingToken : String&lt;br&gt;      executionNumber, sampleCount : Int&lt;br&gt;      cpuTimeMs : Float?&lt;br&gt;      peakObservedMemoryBytes : Float?&lt;br&gt;      collectionCompleted : Boolean" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontFamily=Times New Roman;fontSize=10;" vertex="1" parent="ent-res">
+      <mxGeometry y="24" width="245" height="126" as="geometry"/>
+    </mxCell>
+    <mxCell id="ent-outbox" value="&lt;b&gt;DeploymentOutbox&lt;/b&gt;" style="swimlane;html=1;startSize=24;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="895" y="245" width="245" height="145" as="geometry"/>
+    </mxCell>
+    <mxCell id="ent-outbox-f" value="PK  id : String (CUID)&lt;br&gt;      deploymentId : String (Ref)&lt;br&gt;      eventType : String&lt;br&gt;      payload : Json&lt;br&gt;      claimToken?, claimedAt?&lt;br&gt;      processedAt? : DateTime?&lt;br&gt;      attempts : Int" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontFamily=Times New Roman;fontSize=10;" vertex="1" parent="ent-outbox">
+      <mxGeometry y="24" width="245" height="121" as="geometry"/>
+    </mxCell>
+    <mxCell id="legend" value="&lt;b&gt;Crow&apos;s Foot Notation&lt;/b&gt;&lt;br&gt;|| Mandatory One &amp;nbsp; |o Optional One&lt;br&gt;o&amp;lt; Zero or Many &amp;nbsp; |&amp;lt; One or Many&lt;br&gt;- - Logical Reference (no FK constraint)&lt;br&gt;Dashed Box: External Reference (Fig. 5.3)&lt;br&gt;&lt;i&gt;Note: Representative attributes shown for A4&lt;br&gt;legibility; full columns in Tables 5.13–5.28.&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#666666;strokeWidth=1;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="895" y="555" width="245" height="135" as="geometry"/>
+    </mxCell>
+    <mxCell id="m1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="ref-user" target="ent-project" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="m2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="ref-team" target="ent-project" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="m3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="ent-gh-inst" target="ent-git-repo" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="m4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToOne;endFill=0;strokeColor=#333333;strokeWidth=1.25;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" edge="1" source="ent-project" target="ent-git-repo" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="260" y="208"/>
+          <mxPoint x="260" y="421"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="m5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="ent-project" target="ent-secret" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="m6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToOne;endFill=0;strokeColor=#333333;strokeWidth=1.25;exitX=0.1;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="ent-project" target="ent-arch" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="272" y="258"/>
+          <mxPoint x="272" y="482"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="m7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToOne;endFill=0;strokeColor=#333333;strokeWidth=1.25;exitX=0.9;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.35;entryDx=0;entryDy=0;" edge="1" source="ent-project" target="ent-import" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="536" y="258"/>
+          <mxPoint x="536" y="620"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="m8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="ent-project" target="ent-deploy" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="m9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#333333;strokeWidth=1.25;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" source="ent-project" target="ent-upload" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="560" y="218"/>
+          <mxPoint x="560" y="325"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="m10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="ent-deploy" target="ent-res" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="m11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToOne;endFill=0;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="ent-deploy" target="ent-upload" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="m12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToOne;endFill=0;strokeColor=#333333;strokeWidth=1.25;exitX=0;exitY=0.85;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" edge="1" source="ent-deploy" target="ent-import" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="582" y="218"/>
+          <mxPoint x="582" y="666"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="m13" value="Logical Ref (no FK)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#666666;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.85;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="ent-deploy" target="ent-outbox" parent="1">
+      <mxGeometry x="-0.15" relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="870" y="218"/>
+          <mxPoint x="870" y="318"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="m14" value="Logical Ref (no FK)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#666666;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.95;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="ent-deploy" target="ent-art" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="860" y="236"/>
+          <mxPoint x="860" y="548"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="m15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#333333;strokeWidth=1.25;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="ref-user" target="ent-import" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="12" y="82"/>
+          <mxPoint x="12" y="725"/>
+          <mxPoint x="272" y="725"/>
+          <mxPoint x="272" y="640"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="m16" value="userId (uploader)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.12;entryDx=0;entryDy=0;" edge="1" source="ref-user" target="ent-upload" parent="1">
+      <mxGeometry x="-0.2" relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="115" y="42"/>
+          <mxPoint x="572" y="42"/>
+          <mxPoint x="572" y="304"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="m17" value="Logical Ref (no FK)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#666666;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.92;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="ent-project" target="ent-art" parent="1">
+      <mxGeometry x="0.35" relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="548" y="242"/>
+          <mxPoint x="548" y="548"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel>

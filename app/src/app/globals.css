@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+/* Default theme: dark. "static" keeps every token in the output
+   so the light override below always has something to replace. */
+@theme {
+  /* Surfaces - Vercel Geist Pure Black Palette */
+  --color-background: #000000;
+  --color-surface: #0a0a0a;
+  --color-surface-secondary: #141414;
+  --color-surface-hover: #1f1f1f;
+  --color-surface-selected: #262626;
+
+  /* Text */
+  --color-foreground: #ededed;
+  --color-muted-foreground: #a1a1aa;
+  --color-subtle-foreground: #71717a;
+  --color-disabled-foreground: #52525b;
+
+  /* Borders */
+  --color-border: #262626;
+  --color-border-strong: #3f3f46;
+
+  /* Primary accent - Electric Indigo */
+  --color-primary: #6366f1;
+  --color-primary-hover: #4f46e5;
+  --color-primary-active: #4338ca;
+  --color-primary-foreground: #ffffff;
+  --color-primary-subtle: rgba(99, 102, 241, 0.14);
+
+  /* Status */
+  --color-destructive: #f87171;
+  --color-destructive-bg: rgba(239, 68, 68, 0.12);
+  --color-destructive-foreground: #ffffff;
+  --color-success: #34d399;
+  --color-success-bg: rgba(16, 185, 129, 0.12);
+  --color-warning: #fbbf24;
+  --color-warning-bg: rgba(245, 158, 11, 0.12);
+  --color-info: #60a5fa;
+  --color-info-bg: rgba(37, 99, 235, 0.12);
+
+  /* Log viewer: stays deep dark terminal in both themes */
+  --color-log: #000000;
+  --color-log-foreground: #e4e4e7;
+  --color-log-muted: #71717a;
+  --color-log-accent: #818cf8;
+  --color-log-danger: #f87171;
+  --color-log-warning: #fbbf24;
+
+  /* Shape & Radius */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Typography */
+  --font-sans: var(--font-plex-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+/* Light theme: Vercel Geist Crisp White */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --color-background: #fafafa;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f4f4f5;
+  --color-surface-hover: #f4f4f5;
+  --color-surface-selected: #e4e4e7;
+
+  /* Text - High Contrast Ink */
+  --color-foreground: #171717;
+  --color-muted-foreground: #666666;
+  --color-subtle-foreground: #8f8f8f;
+  --color-disabled-foreground: #a1a1aa;
+
+  /* Borders */
+  --color-border: #eaeaea;
+  --color-border-strong: #d4d4d8;
+
+  /* Primary accent - Royal Indigo */
+  --color-primary: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --color-primary-active: #3730a3;
+  --color-primary-foreground: #ffffff;
+  --color-primary-subtle: #eef2ff;
+
+  /* Status */
+  --color-destructive: #dc2626;
+  --color-destructive-bg: #fef2f2;
+  --color-destructive-foreground: #ffffff;
+  --color-success: #059669;
+  --color-success-bg: #ecfdf5;
+  --color-warning: #d97706;
+  --color-warning-bg: #fffbeb;
+  --color-info: #2563eb;
+  --color-info-bg: #eff6ff;
+
+  /* Log viewer: stays dark console */
+  --color-log: #06070a;
+  --color-log-foreground: #e2e8f0;
+  --color-log-muted: #64748b;
+  --color-log-accent: #818cf8;
+  --color-log-danger: #f87171;
+  --color-log-warning: #fbbf24;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100dvh;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-border-strong);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The wordmark artwork is dark; invert it on dark backgrounds. */
+:root[data-theme="dark"] .brand-wordmark {
+  filter: invert(1);
+}
+
+/* Vercel-style architectural hairline grid */
+.bg-vercel-grid {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, var(--color-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-shimmer::after {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.07) 40%,
+    rgba(255, 255, 255, 0.12) 50%,
+    transparent 100%
+  );
+  animation: skeleton-shimmer 2s infinite;
+  content: "";
+}
+
+:root[data-theme="light"] .animate-shimmer::after {
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.03) 40%,
+    rgba(0, 0, 0, 0.07) 50%,
+    transparent 100%
+  );
+}

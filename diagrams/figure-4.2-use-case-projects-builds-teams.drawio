@@ -1,0 +1,246 @@
+<mxGraphModel adaptiveColors="auto" dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="title" value="&lt;b&gt;Figure 4.2: DeployMe Use Case Diagram — Project Lifecycle, Build Pipeline, Edge Delivery, and Team RBAC&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Times New Roman;fontSize=13;fontColor=#1A1A1A;" vertex="1" parent="1">
+      <mxGeometry x="25" y="12" width="1120" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="boundary" value="&lt;b&gt;DeployMe Platform — Project Lifecycle, Build Pipeline, Edge Delivery &amp;amp; Team RBAC&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=top;spacingTop=8;fillColor=#FAFAFA;strokeColor=#1A1A1A;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="250" y="50" width="705" height="745" as="geometry"/>
+    </mxCell>
+    <mxCell id="actor-visitor" value="&lt;b&gt;Visitor&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="155" y="52" width="36" height="68" as="geometry"/>
+    </mxCell>
+    <mxCell id="actor-user" value="&lt;b&gt;Authenticated&lt;br&gt;User&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="55" y="150" width="36" height="68" as="geometry"/>
+    </mxCell>
+    <mxCell id="actor-project-owner" value="&lt;b&gt;Project&lt;br&gt;Owner&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="155" y="255" width="36" height="68" as="geometry"/>
+    </mxCell>
+    <mxCell id="actor-team-manager" value="&lt;b&gt;Team Manager&lt;br&gt;(MANAGER)&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="155" y="425" width="36" height="68" as="geometry"/>
+    </mxCell>
+    <mxCell id="actor-team-member" value="&lt;b&gt;Team Member&lt;br&gt;(MEMBER)&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="55" y="525" width="36" height="68" as="geometry"/>
+    </mxCell>
+    <mxCell id="actor-team-owner" value="&lt;b&gt;Team Owner&lt;br&gt;(OWNER)&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="55" y="685" width="36" height="68" as="geometry"/>
+    </mxCell>
+    <mxCell id="actor-r2" value="&amp;lt;&amp;lt;External System&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Cloudflare R2&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F0F0F0;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="1045" y="80" width="40" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="actor-github" value="&amp;lt;&amp;lt;External System&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;GitHub Platform&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F0F0F0;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="1045" y="315" width="40" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="actor-resend" value="&amp;lt;&amp;lt;External System&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Email Service&lt;br&gt;(Resend)&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F0F0F0;strokeColor=#333333;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="1045" y="615" width="40" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-access-site" value="Access Deployed Website" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="345" y="82" width="185" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-create-team" value="Create Team" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="345" y="135" width="155" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-accept-invite" value="Accept / Decline Team Invitation" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="345" y="182" width="210" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-hmac" value="Verify Webhook HMAC" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="705" y="155" width="175" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-push-deploy" value="Trigger Automated Push Build" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="695" y="232" width="205" height="44" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-build-publish" value="Execute Isolated Build &amp;amp; Publish" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="690" y="340" width="215" height="46" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-import-repo" value="Import GitHub Repository" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="345" y="238" width="195" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-config-project" value="Configure Settings, Subdomain &amp;amp; Secrets" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="345" y="292" width="230" height="44" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-manual-deploy" value="Trigger Manual Redeploy" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="345" y="348" width="195" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-rollback-archive" value="Rollback / Archive / Restore Project" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="345" y="402" width="225" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-view-metrics" value="View Project Overview &amp;amp; Metrics" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="345" y="465" width="215" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-stream-logs" value="Stream Real-Time SSE Logs" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="345" y="518" width="205" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-view-team" value="View Team Projects &amp;amp; Members" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="345" y="572" width="215" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-leave-team" value="Leave Team" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="345" y="622" width="155" height="38" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-create-team-proj" value="Create Team-Scoped Project" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="685" y="475" width="210" height="44" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-invite-member" value="Invite Team Member via Email" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="685" y="610" width="215" height="44" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-manage-members" value="Revoke Invite &amp;amp; Remove Member" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="345" y="672" width="220" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="uc-team-owner" value="Update Member Role &amp;amp; Delete Team" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="345" y="728" width="225" height="44" as="geometry"/>
+    </mxCell>
+    <mxCell id="g1" value="" style="endArrow=block;endFill=0;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;" edge="1" source="actor-user" target="actor-visitor" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="g2" value="" style="endArrow=block;endFill=0;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;" edge="1" source="actor-project-owner" target="actor-user" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="g3" value="" style="endArrow=block;endFill=0;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;" edge="1" source="actor-team-member" target="actor-user" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="g4" value="" style="endArrow=block;endFill=0;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;" edge="1" source="actor-team-manager" target="actor-team-member" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="g5" value="" style="endArrow=block;endFill=0;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;" edge="1" source="actor-team-owner" target="actor-team-manager" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a-vis" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-visitor" target="uc-access-site" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a-u1" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-user" target="uc-create-team" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a-u2" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-user" target="uc-accept-invite" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a-po1" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-project-owner" target="uc-import-repo" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a-po2" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-project-owner" target="uc-config-project" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a-po3" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-project-owner" target="uc-manual-deploy" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a-po4" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-project-owner" target="uc-rollback-archive" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a-po5" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-project-owner" target="uc-view-metrics" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="310" y="385"/>
+          <mxPoint x="310" y="486"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="a-po6" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-project-owner" target="uc-stream-logs" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="295" y="395"/>
+          <mxPoint x="295" y="539"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="a-tm1" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-team-member" target="uc-view-metrics" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a-tm2" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-team-member" target="uc-stream-logs" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a-tm3" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-team-member" target="uc-view-team" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a-tm4" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-team-member" target="uc-leave-team" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a-mgr0" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-team-manager" target="uc-import-repo" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="268" y="425"/>
+          <mxPoint x="268" y="259"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="a-mgr1" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-team-manager" target="uc-config-project" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a-mgr2" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-team-manager" target="uc-manual-deploy" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a-mgr3" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-team-manager" target="uc-rollback-archive" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="a-mgr4" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-team-manager" target="uc-create-team-proj" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="625" y="458"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="a-mgr5" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-team-manager" target="uc-invite-member" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="615" y="468"/>
+          <mxPoint x="615" y="632"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="a-mgr6" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-team-manager" target="uc-manage-members" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="275" y="693"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="a-own1" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="actor-team-owner" target="uc-team-owner" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ext-r2-1" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="uc-access-site" target="actor-r2" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ext-r2-2" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="uc-build-publish" target="actor-r2" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ext-r2-3" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="uc-rollback-archive" target="actor-r2" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="925" y="423"/>
+          <mxPoint x="925" y="128"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ext-gh-0" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" source="uc-import-repo" target="actor-github" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="655" y="259"/>
+          <mxPoint x="655" y="305"/>
+          <mxPoint x="965" y="305"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ext-gh-1" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="uc-push-deploy" target="actor-github" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ext-gh-2" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="uc-build-publish" target="actor-github" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ext-res-1" value="" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=1.25;" edge="1" source="uc-invite-member" target="actor-resend" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="inc1" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="dashed=1;endArrow=open;endFill=0;html=1;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="uc-push-deploy" target="uc-hmac" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="inc2" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="dashed=1;endArrow=open;endFill=0;html=1;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="uc-push-deploy" target="uc-build-publish" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="inc3" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="dashed=1;endArrow=open;endFill=0;html=1;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="uc-import-repo" target="uc-build-publish" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="inc4" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="dashed=1;endArrow=open;endFill=0;html=1;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="uc-manual-deploy" target="uc-build-publish" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="extn5" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;&lt;br&gt;[import / deploy triggered]" style="dashed=1;endArrow=open;endFill=0;html=1;strokeColor=#333333;strokeWidth=1.25;fontFamily=Times New Roman;fontColor=#1A1A1A;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="uc-build-publish" target="uc-create-team-proj" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

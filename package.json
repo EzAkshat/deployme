@@ -1,0 +1,27 @@
+{
+  "name": "deployme-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DeployMe - Full Stack Static Site Deployment Platform",
+  "scripts": {
+    "dev": "concurrently -k -n \"api,app\" -c \"blue.bold,magenta.bold\" \"pnpm --filter DeployMeServer dev\" \"pnpm --filter deployme-app dev\"",
+    "dev:all": "concurrently -k -n \"api,app,worker,outbox\" -c \"blue.bold,magenta.bold,yellow.bold,cyan.bold\" \"pnpm --filter DeployMeServer dev\" \"pnpm --filter deployme-app dev\" \"pnpm --filter DeployMeServer worker:deployment\" \"pnpm --filter DeployMeServer worker:outbox\"",
+    "dev:api": "pnpm --filter DeployMeServer dev",
+    "dev:app": "pnpm --filter deployme-app dev",
+    "dev:worker": "pnpm --filter DeployMeServer worker:deployment",
+    "dev:outbox": "pnpm --filter DeployMeServer worker:outbox",
+    "worker:deployment": "pnpm --filter DeployMeServer worker:deployment",
+    "build": "pnpm --filter DeployMeServer build && pnpm --filter deployme-app build",
+    "typecheck": "pnpm --filter DeployMeServer typecheck && pnpm --filter deployme-app typecheck",
+    "typecheck:test": "pnpm --filter DeployMeServer typecheck:test",
+    "lint": "pnpm --filter DeployMeServer lint && pnpm --filter deployme-app lint",
+    "test": "pnpm --filter DeployMeServer test:unit && pnpm --filter deployme-app test",
+    "db:generate": "pnpm --filter DeployMeServer exec prisma generate",
+    "db:migrate": "pnpm --filter DeployMeServer exec prisma migrate dev",
+    "db:studio": "pnpm --filter DeployMeServer exec prisma studio"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "packageManager": "pnpm@12.6.0"
+}

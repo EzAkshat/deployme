@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: deployme_test
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d deployme_test"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 56379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.6.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.15.0"
+          cache: "pnpm"
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:generate
+
+      - name: Typecheck & Lint
+        run: |
+          pnpm typecheck
+          pnpm typecheck:test
+          pnpm --filter deployme-app lint
+
+      - name: Unit Tests
+        run: pnpm test
+
+      - name: Integration Tests
+        env:
+          NODE_ENV: test
+          DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:55432/deployme_test
+          REDIS_URL: redis://127.0.0.1:56379/0
+        run: |
+          pnpm --filter DeployMeServer test:db:migrate
+          pnpm --filter DeployMeServer test:integration
+
+      - name: Production Builds
+        run: |
+          pnpm --filter DeployMeServer build
+          pnpm --filter deployme-app exec next build --webpack

@@ -1,0 +1,99 @@
+@startuml DeployMe-UseCase-ProjectDeployment
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam packageStyle rectangle
+skinparam roundCorner 8
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI", Arial, sans-serif
+skinparam defaultFontSize 12
+
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+}
+
+skinparam usecase {
+  BackgroundColor #F1F5F9
+  BorderColor #475569
+  FontColor #0F172A
+  ArrowColor #334155
+}
+
+left to right direction
+
+actor "Visitor" as Visitor
+actor "Authenticated User" as User
+actor "Project Collaborator" as Collaborator
+actor "Project Owner" as ProjectOwner
+
+User <|-- ProjectOwner
+User <|-- Collaborator
+
+actor "GitHub Platform" as GitHub <<External System>>
+actor "Cloudflare R2" as R2 <<External System>>
+
+rectangle "DeployMe Platform — Project & Deployment Engine" {
+
+  package "Project Management" {
+    usecase "UC-11: Create Project from Repo" as UC_11
+    usecase "UC-10: Autodetect Build Config" as UC_10
+    usecase "UC-12: View Project Dashboard" as UC_12
+    usecase "UC-13: Configure Build & Output Settings" as UC_13
+    usecase "UC-14: Configure Custom Subdomain" as UC_14
+    usecase "UC-15: Manage Encrypted Secrets (AES-256)" as UC_15
+    usecase "UC-16: Manage Public Build Variables" as UC_16
+    usecase "UC-17: Manage Collaborator Shares" as UC_17
+    usecase "UC-18: Archive Project" as UC_18
+    usecase "UC-19: Restore Project" as UC_19
+  }
+
+  package "Build Execution & CI/CD Engine" {
+    usecase "UC-20: Trigger Manual Rebuild" as UC_20
+    usecase "UC-21: Trigger Push Deployment" as UC_21
+    usecase "UC-21a: Verify HMAC-SHA256 Signature" as UC_21a
+    usecase "UC-20a: Execute Isolated Build in Docker" as UC_20a
+    usecase "UC-20b: Publish Artifact & Route Manifest" as UC_20b
+    usecase "UC-22: Stream Real-Time SSE Logs" as UC_22
+    usecase "UC-23: View Build Duration & Metrics" as UC_23
+    usecase "UC-24: Access Deployed Website" as UC_24
+  }
+
+}
+
+' Relationships
+UC_11 ..> UC_10 : <<include>>
+UC_15 ..> UC_11 : <<extend>>\n[needs API keys]
+UC_20 ..> UC_20a : <<include>>
+UC_21 ..> UC_20a : <<include>>
+UC_21 ..> UC_21a : <<include>>
+UC_20a ..> UC_20b : <<include>>
+
+' Associations
+ProjectOwner -- UC_11
+ProjectOwner -- UC_12
+ProjectOwner -- UC_13
+ProjectOwner -- UC_14
+ProjectOwner -- UC_15
+ProjectOwner -- UC_16
+ProjectOwner -- UC_17
+ProjectOwner -- UC_18
+ProjectOwner -- UC_19
+ProjectOwner -- UC_20
+ProjectOwner -- UC_22
+ProjectOwner -- UC_23
+
+Collaborator -- UC_12
+Collaborator -- UC_20
+Collaborator -- UC_22
+Collaborator -- UC_23
+
+Visitor -- UC_24
+
+UC_10 -- GitHub : <<inspects tree>>
+UC_20a -- GitHub : <<clones repo snapshot>>
+UC_21 -- GitHub : <<pushes webhook event>>
+UC_20b -- R2 : <<uploads tarball & route JSON>>
+UC_24 -- R2 : <<streams static assets>>
+
+@enduml

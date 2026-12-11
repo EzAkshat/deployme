@@ -1,0 +1,228 @@
+@startuml DeployMe-UseCase
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam packageStyle rectangle
+skinparam roundCorner 8
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI", Arial, sans-serif
+skinparam defaultFontSize 12
+
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+}
+
+skinparam usecase {
+  BackgroundColor #F1F5F9
+  BorderColor #475569
+  FontColor #0F172A
+  ArrowColor #334155
+}
+
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #94A3B8
+  FontColor #1E293B
+}
+
+left to right direction
+
+' ====================================================================
+' PRIMARY ACTORS (User Roles & Hierarchies)
+' ====================================================================
+actor "Visitor" as Visitor
+actor "Authenticated User" as User
+actor "Project Collaborator" as Collaborator
+actor "Project Owner" as ProjectOwner
+actor "Team Member" as TeamMember
+actor "Team Manager" as TeamManager
+actor "Team Owner" as TeamOwner
+actor "Site Administrator" as SiteAdmin
+actor "Super Administrator" as SuperAdmin
+
+' Actor Generalization Hierarchies
+User <|-- ProjectOwner
+User <|-- Collaborator
+User <|-- TeamMember
+TeamMember <|-- TeamManager
+TeamManager <|-- TeamOwner
+User <|-- SiteAdmin
+SiteAdmin <|-- SuperAdmin
+
+' ====================================================================
+' SUPPORTING EXTERNAL ACTORS (External Systems & Services)
+' ====================================================================
+actor "GitHub Platform" as GitHub <<External System>>
+actor "Google Identity" as Google <<External System>>
+actor "Email Service (Resend)" as Resend <<External System>>
+actor "Cloudflare R2" as R2 <<External System>>
+
+' ====================================================================
+' SYSTEM BOUNDARY: DEPLOYME PLATFORM
+' ====================================================================
+rectangle "DeployMe Platform" {
+
+  package "1. Authentication & Account Management" {
+    usecase "UC-01: Sign In with Email OTP" as UC_01
+    usecase "UC-01a: Verify OTP Code" as UC_01a
+    usecase "UC-02: Sign In with Social OAuth" as UC_02
+    usecase "UC-03: Complete Onboarding Profile" as UC_03
+    usecase "UC-04: Manage Active Sessions" as UC_04
+    usecase "UC-05: Update User Profile" as UC_05
+    usecase "UC-06: Sign Out" as UC_06
+  }
+
+  package "2. GitHub Integration" {
+    usecase "UC-07: Connect GitHub Account" as UC_07
+    usecase "UC-08: Disconnect GitHub Account" as UC_08
+    usecase "UC-09: Browse Repositories & Branches" as UC_09
+    usecase "UC-10: Autodetect Build Configuration" as UC_10
+  }
+
+  package "3. Project Management & Configuration" {
+    usecase "UC-11: Create Project from Repository" as UC_11
+    usecase "UC-12: View Project Dashboard" as UC_12
+    usecase "UC-13: Configure Build & Output Settings" as UC_13
+    usecase "UC-14: Configure Custom Subdomain" as UC_14
+    usecase "UC-15: Manage Encrypted Secrets" as UC_15
+    usecase "UC-16: Manage Public Build Variables" as UC_16
+    usecase "UC-17: Manage Collaborator Access" as UC_17
+    usecase "UC-18: Archive Project" as UC_18
+    usecase "UC-19: Restore Project" as UC_19
+  }
+
+  package "4. Deployment & Edge Delivery" {
+    usecase "UC-20: Trigger Manual Deployment" as UC_20
+    usecase "UC-21: Trigger Automated Git Deployment" as UC_21
+    usecase "UC-21a: Verify Webhook HMAC Signature" as UC_21a
+    usecase "UC-20a: Build & Publish Static Artifact" as UC_20a
+    usecase "UC-22: Stream Real-Time Build Logs" as UC_22
+    usecase "UC-23: View Deployment Metrics & History" as UC_23
+    usecase "UC-24: Access Deployed Website" as UC_24
+  }
+
+  package "5. Team Collaboration & RBAC" {
+    usecase "UC-25: Create Team" as UC_25
+    usecase "UC-26: View Team Projects & Members" as UC_26
+    usecase "UC-27: Invite Team Member via Email" as UC_27
+    usecase "UC-28: Accept Team Invitation" as UC_28
+    usecase "UC-29: Revoke Team Invitation" as UC_29
+    usecase "UC-30: Update Team Member Role" as UC_30
+    usecase "UC-31: Remove Team Member / Leave" as UC_31
+    usecase "UC-32: Create Team-Scoped Project" as UC_32
+  }
+
+  package "6. Platform Administration & Governance" {
+    usecase "UC-33: View Admin Overview & Metrics" as UC_33
+    usecase "UC-34: Inspect System Health & Readiness" as UC_34
+    usecase "UC-35: View Multi-Process System Logs" as UC_35
+    usecase "UC-36: Suspend User Account" as UC_36
+    usecase "UC-37: Restore User Account" as UC_37
+    usecase "UC-38: Manage Platform Admin Roles" as UC_38
+    usecase "UC-39: Archive Project by Admin" as UC_39
+    usecase "UC-40: Restore Project by Admin" as UC_40
+    usecase "UC-41: Terminate Stuck Deployment" as UC_41
+    usecase "UC-42: Inspect Platform Audit Trail" as UC_42
+  }
+
+}
+
+' ====================================================================
+' USE CASE RELATIONSHIPS (Include & Extend)
+' ====================================================================
+
+' Authentication Includes & Extends
+UC_01 ..> UC_01a : <<include>>
+UC_03 ..> UC_01 : <<extend>>\n[first-time registration]
+UC_03 ..> UC_02 : <<extend>>\n[first-time registration]
+
+' Project Creation Includes
+UC_11 ..> UC_10 : <<include>>
+UC_15 ..> UC_11 : <<extend>>\n[with private credentials]
+
+' Deployment Execution Includes & Extends
+UC_20 ..> UC_20a : <<include>>
+UC_21 ..> UC_20a : <<include>>
+UC_21 ..> UC_21a : <<include>>
+UC_41 ..> UC_33 : <<extend>>\n[build is stuck]
+
+' ====================================================================
+' ACTOR ASSOCIATIONS
+' ====================================================================
+
+' Visitor Associations
+Visitor -- UC_01
+Visitor -- UC_02
+Visitor -- UC_24
+Visitor -- UC_28
+
+' Authenticated User Associations
+User -- UC_04
+User -- UC_05
+User -- UC_06
+User -- UC_07
+User -- UC_08
+User -- UC_09
+User -- UC_25
+
+' Project Owner Associations
+ProjectOwner -- UC_11
+ProjectOwner -- UC_12
+ProjectOwner -- UC_13
+ProjectOwner -- UC_14
+ProjectOwner -- UC_15
+ProjectOwner -- UC_16
+ProjectOwner -- UC_17
+ProjectOwner -- UC_18
+ProjectOwner -- UC_19
+ProjectOwner -- UC_20
+ProjectOwner -- UC_22
+ProjectOwner -- UC_23
+
+' Collaborator Associations
+Collaborator -- UC_12
+Collaborator -- UC_20
+Collaborator -- UC_22
+Collaborator -- UC_23
+
+' Team Member Associations
+TeamMember -- UC_26
+
+' Team Manager Associations
+TeamManager -- UC_27
+TeamManager -- UC_29
+TeamManager -- UC_31
+TeamManager -- UC_32
+
+' Team Owner Associations
+TeamOwner -- UC_30
+
+' Site Administrator Associations
+SiteAdmin -- UC_33
+SiteAdmin -- UC_34
+SiteAdmin -- UC_35
+SiteAdmin -- UC_36
+SiteAdmin -- UC_37
+SiteAdmin -- UC_39
+SiteAdmin -- UC_40
+SiteAdmin -- UC_41
+
+' Super Administrator Associations
+SuperAdmin -- UC_38
+SuperAdmin -- UC_42
+
+' External Supporting Actor Associations
+UC_01 -- Resend : <<delivers OTP>>
+UC_27 -- Resend : <<delivers invitation>>
+UC_02 -- Google : <<authenticates>>
+UC_02 -- GitHub : <<authenticates>>
+UC_07 -- GitHub : <<authorizes app>>
+UC_09 -- GitHub : <<fetches repos/branches>>
+UC_10 -- GitHub : <<inspects tree>>
+UC_20a -- GitHub : <<clones repository>>
+UC_21 -- GitHub : <<sends push webhook>>
+UC_20a -- R2 : <<stores artifacts & manifests>>
+UC_24 -- R2 : <<streams web assets>>
+
+@enduml

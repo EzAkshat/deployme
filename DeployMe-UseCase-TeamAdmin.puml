@@ -1,0 +1,99 @@
+@startuml DeployMe-UseCase-TeamAdmin
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam packageStyle rectangle
+skinparam roundCorner 8
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI", Arial, sans-serif
+skinparam defaultFontSize 12
+
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+}
+
+skinparam usecase {
+  BackgroundColor #F1F5F9
+  BorderColor #475569
+  FontColor #0F172A
+  ArrowColor #334155
+}
+
+left to right direction
+
+actor "Visitor" as Visitor
+actor "Authenticated User" as User
+actor "Team Member" as TeamMember
+actor "Team Manager" as TeamManager
+actor "Team Owner" as TeamOwner
+actor "Site Administrator" as SiteAdmin
+actor "Super Administrator" as SuperAdmin
+
+User <|-- TeamMember
+TeamMember <|-- TeamManager
+TeamManager <|-- TeamOwner
+User <|-- SiteAdmin
+SiteAdmin <|-- SuperAdmin
+
+actor "Email Service (Resend)" as Resend <<External System>>
+
+rectangle "DeployMe Platform — Teams & Platform Governance" {
+
+  package "Team Collaboration & RBAC" {
+    usecase "UC-25: Create Team" as UC_25
+    usecase "UC-26: View Team Projects & Members" as UC_26
+    usecase "UC-27: Invite Member via Email" as UC_27
+    usecase "UC-28: Accept Team Invitation" as UC_28
+    usecase "UC-29: Revoke Team Invitation" as UC_29
+    usecase "UC-30: Update Member Role" as UC_30
+    usecase "UC-31: Remove Member / Leave Team" as UC_31
+    usecase "UC-32: Create Team-Scoped Project" as UC_32
+  }
+
+  package "Platform Administration & Governance" {
+    usecase "UC-33: View Admin Dashboard & Stats" as UC_33
+    usecase "UC-34: Inspect DB & Redis Health" as UC_34
+    usecase "UC-35: View Multi-Process System Logs" as UC_35
+    usecase "UC-36: Suspend User Account" as UC_36
+    usecase "UC-37: Restore User Account" as UC_37
+    usecase "UC-38: Manage Platform Roles (Admin/Super)" as UC_38
+    usecase "UC-39: Force-Archive Project" as UC_39
+    usecase "UC-40: Force-Restore Project" as UC_40
+    usecase "UC-41: Terminate Stuck Deployment" as UC_41
+    usecase "UC-42: Inspect Platform Audit Trail" as UC_42
+  }
+
+}
+
+' Relationships
+UC_41 ..> UC_33 : <<extend>>\n[deployment is unresponsive]
+
+' Associations
+User -- UC_25
+TeamMember -- UC_26
+
+TeamManager -- UC_27
+TeamManager -- UC_29
+TeamManager -- UC_31
+TeamManager -- UC_32
+
+TeamOwner -- UC_30
+
+Visitor -- UC_28
+
+SiteAdmin -- UC_33
+SiteAdmin -- UC_34
+SiteAdmin -- UC_35
+SiteAdmin -- UC_36
+SiteAdmin -- UC_37
+SiteAdmin -- UC_39
+SiteAdmin -- UC_40
+SiteAdmin -- UC_41
+
+SuperAdmin -- UC_38
+SuperAdmin -- UC_42
+
+UC_27 -- Resend : <<delivers invitation token>>
+
+@enduml
