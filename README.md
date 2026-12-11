@@ -116,7 +116,30 @@ APP_ORIGIN=http://localhost:3001
 ADMIN_ORIGIN=http://admin.localhost:3001
 ```
 
-### 3. Generate Prisma Client & Run Migrations
+### 3. Start PostgreSQL & Redis (Docker Containers)
+
+If you don't already have PostgreSQL and Redis running locally on ports `5432` and `6379`, create persistent Docker containers matching `server/.env.example`:
+
+```bash
+# PostgreSQL 17 (matches DATABASE_URL="postgresql://postgres:postgres@localhost:5432/deployme")
+docker run -d --name deployme-postgres -p 5432:5432 -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=deployme -v deployme_pg_data:/var/lib/postgresql/data --restart unless-stopped postgres:17-alpine
+
+# Redis 7 (matches REDIS_URL="redis://localhost:6379" — required for BullMQ queue, worker, and outbox dispatcher)
+docker run -d --name deployme-redis -p 6379:6379 --restart unless-stopped redis:7-alpine
+```
+
+Verify both containers are running and healthy:
+
+```bash
+docker ps
+docker exec deployme-postgres pg_isready -U postgres -d deployme
+docker exec deployme-redis redis-cli ping   # Expected: PONG
+```
+
+> If the containers already exist on your machine but are stopped, start them with `docker start deployme-postgres deployme-redis`.
+> Note: `server/compose.test.yml` is only for **automated tests** (ports `55432` and `56379`), not local development.
+
+### 4. Generate Prisma Client & Run Migrations
 
 `server/src/generated/prisma` is generated locally and excluded from Git, so generate it before running typechecks, builds, or the server:
 
@@ -125,19 +148,24 @@ pnpm db:generate
 pnpm db:migrate
 ```
 
-### 4. Prepare Docker Build Images (For GitHub Repository Builds)
+### 5. Prepare Docker Build Images (For GitHub Repository Builds)
 
-Skip this step if you only intend to use **Upload and Deploy** or run unit tests. For isolated GitHub repository builds via the deployment worker:
+Skip this step only if you never run GitHub repository builds (e.g. only **Upload and Deploy** or unit tests). Each machine running `deployment-worker` needs these two images locally:
 
 ```bash
+# 1. Pull the pinned Node base image (used for npm builds and as base for pnpm)
 docker pull node@sha256:4b150b48b4116e2a22f2c39cc27025fbf4f153e2078fd3b14d159fdb5c7279da
+
+# 2. Build the isolated pnpm build image
 docker build -f server/docker/pnpm-build.Dockerfile -t deployme-pnpm-build:12.18.0 server
+
+# 3. Inspect the exact image ID (sha256:...)
 docker image inspect deployme-pnpm-build:12.18.0 --format '{{.Id}}'
 ```
 
-Set `PNPM_BUILD_IMAGE` in `server/.env` to the returned `sha256:...` image ID.
+Set `PNPM_BUILD_IMAGE` in `server/.env` to the returned `sha256:...` image ID (every machine must run these commands and set its own image ID if built locally).
 
-### 5. Start the Application
+### 6. Start the Application
 
 Run the API (`:3000`) and Frontend (`:3001`) concurrently:
 
@@ -154,11 +182,11 @@ pnpm dev:all
 Open in your browser:
 - **User Web Application**: [http://localhost:3001](http://localhost:3001)
 - **Platform Admin Dashboard**: [http://admin.localhost:3001](http://admin.localhost:3001)
-- **Backend API**: [http://localhost:3000](http://localhost:3000) (`GET /health`, `GET /ready`)
+- **Backend API**: [http://localhost:3000](http://localhost:3000) (`GET /health`, `GET /ready`, `GET /ready/deployments` to verify DB, Redis, and both worker heartbeats)
 
 > If `admin.localhost` does not resolve automatically on your OS, map `127.0.0.1 admin.localhost` in your system hosts file.
 
-### 6. (Optional) Bootstrap Initial Super Admin
+### 7. (Optional) Bootstrap Initial Super Admin
 
 1. Sign in once through [http://localhost:3001](http://localhost:3001) and complete onboarding.
 2. Promote that account to `SUPER_ADMIN`:
