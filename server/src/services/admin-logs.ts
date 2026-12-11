@@ -1,3 +1,4 @@
+import { env } from '../config/env.js';
 import { redisConnection } from '../config/redis.js';
 
 export interface AdminLogEntry {
@@ -44,19 +45,21 @@ export function recordSystemLog({
     logBuffer.length = MAX_LOG_ENTRIES;
   }
 
-  // Cross-process sync via Redis
-  try {
-    const serialized = JSON.stringify(entry);
-    redisConnection
-      .multi()
-      .lpush(REDIS_LOG_KEY, serialized)
-      .ltrim(REDIS_LOG_KEY, 0, MAX_LOG_ENTRIES - 1)
-      .exec()
-      .catch(() => {
-        // Tolerated: Logging must never crash workers or request handlers
-      });
-  } catch {
-    // Tolerated
+  // Cross-process sync via Redis (skip in test mode so unit/integration tests don't hold open sockets)
+  if (env.NODE_ENV !== 'test') {
+    try {
+      const serialized = JSON.stringify(entry);
+      redisConnection
+        .multi()
+        .lpush(REDIS_LOG_KEY, serialized)
+        .ltrim(REDIS_LOG_KEY, 0, MAX_LOG_ENTRIES - 1)
+        .exec()
+        .catch(() => {
+          // Tolerated: Logging must never crash workers or request handlers
+        });
+    } catch {
+      // Tolerated
+    }
   }
 }
 
@@ -74,25 +77,27 @@ export async function getAdminSystemLogs(options: GetAdminLogsOptions = {}): Pro
   const limit = Math.min(Math.max(1, options.limit ?? 100), MAX_LOG_ENTRIES);
   let logs: AdminLogEntry[] = logBuffer;
 
-  try {
-    if (redisConnection.status === 'ready' || redisConnection.status === 'connect') {
-      const rawEntries = await redisConnection.lrange(REDIS_LOG_KEY, 0, MAX_LOG_ENTRIES - 1);
-      if (rawEntries && rawEntries.length > 0) {
-        const parsed: AdminLogEntry[] = [];
-        for (const item of rawEntries) {
-          try {
-            parsed.push(JSON.parse(item));
-          } catch {
-            // Skip invalid JSON
+  if (env.NODE_ENV !== 'test') {
+    try {
+      if (redisConnection.status === 'ready' || redisConnection.status === 'connect') {
+        const rawEntries = await redisConnection.lrange(REDIS_LOG_KEY, 0, MAX_LOG_ENTRIES - 1);
+        if (rawEntries && rawEntries.length > 0) {
+          const parsed: AdminLogEntry[] = [];
+          for (const item of rawEntries) {
+            try {
+              parsed.push(JSON.parse(item));
+            } catch {
+              // Skip invalid JSON
+            }
+          }
+          if (parsed.length > 0) {
+            logs = parsed;
           }
         }
-        if (parsed.length > 0) {
-          logs = parsed;
-        }
       }
+    } catch {
+      // Fall back to memory buffer
     }
-  } catch {
-    // Fall back to memory buffer
   }
 
   let filtered = logs;
